@@ -8,15 +8,12 @@ export default function Preloader() {
   const pathname = usePathname()
   const isAdmin = pathname?.startsWith('/admin')
 
-  const [loading, setLoading] = useState(!isAdmin)
+  const [loading, setLoading] = useState(true)
   const [progress, setProgress] = useState(0)
 
-  // Skip rendering completely for admin routes (both server and client)
-  if (isAdmin) {
-    return null
-  }
-
   useEffect(() => {
+    // Skip loading state for admin routes
+    if (isAdmin) return
 
     // Check if we've already shown the preloader in this session
     const hasVisited = sessionStorage.getItem('hasVisited')
@@ -46,9 +43,10 @@ export default function Preloader() {
     }, interval)
 
     return () => clearInterval(timer)
-  }, [])
+  }, [isAdmin])
 
-  if (!loading) return null
+  // Skip rendering completely for admin routes (both server and client)
+  if (isAdmin || !loading) return null
 
   return (
     <div className={`${styles.preloader} ${progress === 100 ? styles.fadeOut : ''}`}>

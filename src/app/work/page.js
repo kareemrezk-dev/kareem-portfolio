@@ -12,7 +12,7 @@ async function getProjects() {
   const supabase = createClient(supabaseUrl, supabaseKey)
   const { data, error } = await supabase
     .from('projects')
-    .select('id, slug, title, description, tags, cover_image, order_index')
+    .select('id, slug, title, title_ar, description, description_ar, tags, skills, cover_image, order_index')
     .order('order_index', { ascending: true })
 
   if (error || !data) return []

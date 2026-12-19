@@ -6,3 +6,6 @@
   display: flex;
   will-change: transform;
 }
+:global(html[dir="rtl"]) .slidesWrap {
+  flex-direction: row-reverse;
+}

@@ -20,7 +20,7 @@ const socials = [
     icon: <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.2.577 1.87 1.637 1.87.501 0 .923-.19 1.17-.59l2.95.149zm-5.009-5.555c-.093-.5-.464-1.426-1.617-1.426-.966 0-1.496.578-1.678 1.426h3.295z"/><path d="M6.67 12.5c.828 0 1.33-.614 1.33-1.5s-.502-1.5-1.33-1.5H4v3h2.67zm.66 2H4v3.5h3.33c.924 0 1.67-.784 1.67-1.75S8.254 14.5 7.33 14.5z"/></svg>
   },
   {
-    title: 'Email', href: 'mailto:kareem.rezk.go@gmail.com',
+    title: 'Email', href: 'mailto:kareem.rezk.we@gmail.com',
     icon: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
   },
   {
@@ -78,8 +78,8 @@ export default function Contact({ isActive }) {
 
             <div className={styles.big}>{dict.portfolio.contactReady}</div>
             
-            <a href="mailto:kareem.rezk.go@gmail.com" className={styles.email}>
-              kareem.rezk.go@gmail.com
+            <a href="mailto:kareem.rezk.we@gmail.com" className={styles.email}>
+              kareem.rezk.we@gmail.com
             </a>
             
             <div className={styles.socials}>

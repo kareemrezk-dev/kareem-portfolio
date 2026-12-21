@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import PortfolioSlider from '../components/PortfolioSlider'
+import HomePage from '../components/HomePage'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -9,7 +9,7 @@ async function getProjects() {
   const supabase = createClient(supabaseUrl, supabaseKey)
   const { data, error } = await supabase
     .from('projects')
-    .select('id, slug, title, title_ar, description, description_ar, tags, cover_image, order_index, featured')
+    .select('id, slug, title, title_ar, description, description_ar, tags, skills, cover_image, order_index, featured')
     .order('order_index', { ascending: true })
 
   if (error) {
@@ -20,13 +20,8 @@ async function getProjects() {
   return data || []
 }
 
-export default async function Home({ searchParams }) {
+export default async function Home() {
   const projects = await getProjects()
-  const resolvedParams = await searchParams;
-  const s = parseInt(resolvedParams?.slide);
-  const initialSlide = !isNaN(s) && s >= 0 && s < 4 ? s : 0;
 
-  return (
-    <PortfolioSlider projects={projects} initialSlide={initialSlide} />
-  )
+  return <HomePage projects={projects} />
 }

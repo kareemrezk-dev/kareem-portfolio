@@ -8,8 +8,8 @@ import { useLanguage } from '../context/LanguageContext'
 import { dictionaries } from '../lib/dictionaries'
 
 
-const skills = ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Responsive Design', 'Social Media Marketing']
-const tools  = ['Figma', 'Illustrator', 'Photoshop', 'GitHub', 'Git', 'VS Code']
+const skills = ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Supabase', 'HTML', 'CSS', 'Responsive Design', 'UI/UX Design', 'Meta Ads']
+const tools  = ['VS Code', 'Git', 'GitHub', 'Vercel', 'Photoshop', 'Illustrator', 'Antigravity', 'OpenCode']
 
 export default function About({ isActive }) {
   const { theme } = useTheme()
@@ -64,9 +64,13 @@ export default function About({ isActive }) {
               <em><WordReveal text={dict.portfolio.aboutLine2} isActive={isActive} delayStart={0.6} /></em>
             </h2>
             <div className={styles.spacer}></div>
-            <p className={styles.p}>
-              {dict.portfolio.aboutP1_1}<strong>Kareem Rezk</strong>{dict.portfolio.aboutP1_2}<strong>{dict.portfolio.role2}</strong>{dict.portfolio.aboutP1_3}<strong>{dict.portfolio.role1}</strong>{dict.portfolio.aboutP1_4}<strong>{dict.portfolio.role3}</strong>{dict.portfolio.aboutP1_5}
-            </p>
+            {lang === 'ar' ? (
+              <p className={styles.p}>{dict.portfolio.aboutP1_full}</p>
+            ) : (
+              <p className={styles.p}>
+                {dict.portfolio.aboutP1_1}<strong>Kareem Rezk</strong>{dict.portfolio.aboutP1_2}<strong>{dict.portfolio.role2}</strong>{dict.portfolio.aboutP1_3}<strong>{dict.portfolio.role1}</strong>{dict.portfolio.aboutP1_4}<strong>{dict.portfolio.role3}</strong>{dict.portfolio.aboutP1_5}
+              </p>
+            )}
             <p className={styles.p}>
               {dict.portfolio.aboutP2}
             </p>

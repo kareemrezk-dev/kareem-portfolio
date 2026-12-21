@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 
-const SITE_URL = 'https://kareem-portfolio-lilac.vercel.app'
+const SITE_URL = 'https://kareemrezk.cv'
 
 export default async function sitemap() {
   const staticUrls = [

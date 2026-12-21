@@ -11,7 +11,7 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   display: 'swap',
 })
 
-const siteUrl = 'https://kareem-portfolio-lilac.vercel.app'
+const siteUrl = 'https://kareemrezk.cv'
 const siteTitle = 'Kareem Rezk — Full-Stack Developer'
 const siteDescription =
   'Kareem Rezk builds fast bilingual (Arabic/English) websites and online stores with Next.js, React, TypeScript and Supabase — designed to turn visitors into enquiries and orders.'

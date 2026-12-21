@@ -18,6 +18,16 @@
   letter-spacing: -0.02em;
   color: #ffffff;
   margin: 0;
+  overflow-wrap: break-word;
+}
+.titleLine {
+  display: block;
+}
+:global(html[dir="rtl"]) .title {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+  padding-bottom: 0.08em;
 }
 
 .filterStrip {

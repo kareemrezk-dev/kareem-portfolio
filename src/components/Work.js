@@ -3,8 +3,12 @@ import { useRef, useEffect } from 'react'
 import styles from './Work.module.css'
 import WordReveal from './WordReveal'
 import WorkGrid from './WorkGrid'
+import { useLanguage } from '../context/LanguageContext'
+import { dictionaries } from '../lib/dictionaries'
 
 export default function Work({ isActive, projects = [] }) {
+  const { lang } = useLanguage()
+  const dict = dictionaries[lang]
   const contentRef = useRef(null)
 
   // Pass this ref to WorkGrid so IntersectionObserver uses it as the
@@ -41,13 +45,13 @@ export default function Work({ isActive, projects = [] }) {
       {/* Vertical Marquee */}
       <div className={styles.marqueeContainer}>
         <div className={styles.marqueeText}>
-          {Array(40).fill('MY WORK — ').join('')}
+          {Array(40).fill(dict.portfolio.marquee).join('')}
         </div>
       </div>
 
       <div className={styles.content} ref={contentRef}>
         <div className={styles.label}>
-          <WordReveal text="Selected Work" isActive={isActive} delayStart={0.2} />
+          <WordReveal text={dict.portfolio.selectedWork} isActive={isActive} delayStart={0.2} />
         </div>
 
         {/* WorkGrid — the shared component with all features */}

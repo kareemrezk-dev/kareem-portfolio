@@ -51,3 +51,8 @@
   color: var(--bg);
   background: var(--gold);
 }
+
+:global(html[dir="rtl"]) .subtitle,
+:global(html[dir="rtl"]) .backButton {
+  letter-spacing: 0;
+}

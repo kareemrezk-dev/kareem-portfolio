@@ -258,3 +258,9 @@
   0% { transform: translateY(0); }
   100% { transform: translateY(-3000px); }
 }
+
+:global(html[dir="rtl"]) .label,
+:global(html[dir="rtl"]) .marqueeText {
+  letter-spacing: 0;
+  text-transform: none;
+}

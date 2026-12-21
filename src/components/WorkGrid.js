@@ -60,8 +60,8 @@ function RevealCard({ children, delay = 0, scrollRoot }) {
 function FeaturedCard({ project, scrollRoot, compact = false }) {
   const { lang } = useLanguage()
   const dict = dictionaries[lang]
-  const title = lang === 'ar' && project.title_ar ? project.title_ar : project.title
-  const desc = lang === 'ar' && project.description_ar ? project.description_ar : project.description
+  const title = lang === 'ar' && project.title_ar?.trim() ? project.title_ar : project.title
+  const desc = lang === 'ar' && project.description_ar?.trim() ? project.description_ar : project.description
 
   return (
     <RevealCard delay={0} scrollRoot={scrollRoot}>
@@ -70,23 +70,23 @@ function FeaturedCard({ project, scrollRoot, compact = false }) {
           {project.cover_image ? (
             <Image src={project.cover_image} alt={title} fill className={styles.featuredImage} />
           ) : (
-            <div className={styles.featuredImage} style={{ background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>No Image</div>
+            <div className={styles.featuredImage} style={{ background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{dict.portfolio.noImage}</div>
           )}
         </div>
         <div className={styles.featuredContent}>
           <div className={styles.featuredBadge}>
             <span className={styles.featuredDot} />
-            {lang === 'ar' ? 'مشروع مميز' : 'Featured Project'}
+            {dict.portfolio.featuredProject}
           </div>
           <h3 className={styles.featuredTitle}>{title}</h3>
-          <p className={styles.featuredDesc}>{desc || (lang === 'ar' ? 'لا يوجد وصف.' : 'No description provided.')}</p>
+          <p className={styles.featuredDesc}>{desc || dict.portfolio.noDescription}</p>
           <div className={styles.tagsWrap}>
             {(project.skills || []).map((skill, idx) => (
               <span key={idx} className={styles.skillTag}>{skill}</span>
             ))}
           </div>
           <div className={styles.readMore}>
-            {lang === 'ar' ? 'عرض دراسة الحالة' : 'View Case Study'} <span className={styles.arrow} style={{ transform: lang === 'ar' ? 'rotate(180deg)' : 'none', display: 'inline-block' }}>→</span>
+            {dict.portfolio.viewCaseStudy} <span className={styles.arrow} style={{ transform: lang === 'ar' ? 'rotate(180deg)' : 'none', display: 'inline-block' }}>→</span>
           </div>
         </div>
       </Link>
@@ -97,9 +97,10 @@ function FeaturedCard({ project, scrollRoot, compact = false }) {
 
 function ProjectCard({ project, index, scrollRoot }) {
   const { lang } = useLanguage()
-  const title = lang === 'ar' && project.title_ar ? project.title_ar : project.title
-  const desc = lang === 'ar' && project.description_ar ? project.description_ar : project.description
-  const mainTag = (project.tags && project.tags.length > 0) ? project.tags[0] : (lang === 'ar' ? 'مشروع' : 'Project')
+  const dict = dictionaries[lang]
+  const title = lang === 'ar' && project.title_ar?.trim() ? project.title_ar : project.title
+  const desc = lang === 'ar' && project.description_ar?.trim() ? project.description_ar : project.description
+  const mainTag = (project.tags && project.tags.length > 0) ? project.tags[0] : dict.portfolio.projectFallback
   return (
     <RevealCard delay={(index % 3) * 150} scrollRoot={scrollRoot}>
       <Link href={`/work/${project.slug}`} className={styles.card}>
@@ -107,20 +108,20 @@ function ProjectCard({ project, index, scrollRoot }) {
           {project.cover_image ? (
             <Image src={project.cover_image} alt={title} fill className={styles.image} />
           ) : (
-            <div className={styles.image} style={{ background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>No Image</div>
+            <div className={styles.image} style={{ background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{dict.portfolio.noImage}</div>
           )}
         </div>
         <div className={styles.cardContent}>
           <span className={`${styles.category} ${getCategoryClass(mainTag)}`}>{mainTag}</span>
           <h3 className={styles.cardTitle}>{title}</h3>
-          <p className={styles.cardDesc}>{desc || (lang === 'ar' ? 'لا يوجد وصف.' : 'No description provided.')}</p>
+          <p className={styles.cardDesc}>{desc || dict.portfolio.noDescription}</p>
           <div className={styles.tagsWrap}>
             {(project.skills || []).map((skill, idx) => (
               <span key={idx} className={styles.skillTag}>{skill}</span>
             ))}
           </div>
           <div className={styles.readMore}>
-            {lang === 'ar' ? 'إقرأ المزيد' : 'Read Insight'} <span className={styles.arrow} style={{ transform: lang === 'ar' ? 'rotate(180deg)' : 'none', display: 'inline-block' }}>→</span>
+            {dict.portfolio.readInsight} <span className={styles.arrow} style={{ transform: lang === 'ar' ? 'rotate(180deg)' : 'none', display: 'inline-block' }}>→</span>
           </div>
         </div>
       </Link>
@@ -144,13 +145,14 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
   const CATEGORIES = ['All', ...Array.from(tagSet).sort()]
 
   const { lang } = useLanguage()
+  const dict = dictionaries[lang]
 
   const [activeFilter, setActiveFilter] = useState('All')
   const [search, setSearch] = useState('')
 
   const filtered = projects
     .filter((p) => {
-      const pTitle = lang === 'ar' && p.title_ar ? p.title_ar : p.title
+      const pTitle = lang === 'ar' && p.title_ar?.trim() ? p.title_ar : p.title
       const matchCat =
         activeFilter === 'All' ||
         (p.tags || []).some((t) => t.toLowerCase() === activeFilter.toLowerCase())
@@ -167,15 +169,18 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
     return acc
   }, {})
 
-  const featured = filtered[0]
-  const rest = filtered.slice(1)
+  // The featured slot belongs to the project marked featured=true,
+  // falling back to the first project when none is marked.
+  const featured = filtered.find((p) => p.featured) || filtered[0]
+  const rest = filtered.filter((p) => p !== featured)
+  const ordered = featured ? [featured, ...rest] : []
 
   return (
     <>
-      {/* Stats Bar — hidden in compact/slider mode */}
-      {!compact && (
+      {/* Stats Bar — hidden in compact/slider mode and when there are no projects */}
+      {!compact && projects.length > 0 && (
         <div className={styles.statsBar}>
-          <span className={styles.statItem}><strong>{projects.length}</strong> Projects</span>
+          <span className={styles.statItem}><strong>{projects.length}</strong> {dict.portfolio.projectsCount}</span>
           {Object.entries(counts).map(([cat, count]) => (
             <span key={cat} className={styles.statItem}><strong>{count}</strong> {cat}</span>
           ))}
@@ -183,46 +188,50 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
       )}
 
       {/* Filter Strip */}
-      <div className={`${styles.filterStrip} ${compact ? styles.filterStripCompact : ''}`}>
-        <div className={styles.filterPills}>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveFilter(cat)}
-              className={`${styles.filterPill} ${activeFilter === cat ? styles.filterPillActive : ''}`}
-            >
-              {cat}
-              {cat !== 'All' && counts[cat] != null && (
-                <span className={styles.pillCount}>{counts[cat]}</span>
-              )}
-            </button>
-          ))}
-        </div>
-        {/* Search hidden in compact (slider) mode */}
-        {!compact && (
-          <div className={styles.searchWrap}>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.45 }}>
-              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-            </svg>
-            <input
-              type="text"
-              placeholder="Search…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className={styles.searchInput}
-            />
+      {projects.length > 0 && (
+        <div className={`${styles.filterStrip} ${compact ? styles.filterStripCompact : ''}`}>
+          <div className={styles.filterPills}>
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveFilter(cat)}
+                className={`${styles.filterPill} ${activeFilter === cat ? styles.filterPillActive : ''}`}
+              >
+                {cat === 'All' ? dict.portfolio.all : cat}
+                {cat !== 'All' && counts[cat] != null && (
+                  <span className={styles.pillCount}>{counts[cat]}</span>
+                )}
+              </button>
+            ))}
           </div>
-        )}
-      </div>
+          {/* Search hidden in compact (slider) mode */}
+          {!compact && (
+            <div className={styles.searchWrap}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.45 }}>
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+              </svg>
+              <input
+                type="text"
+                placeholder={dict.portfolio.searchPlaceholder}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className={styles.searchInput}
+              />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Grid */}
-      {filtered.length === 0 ? (
-        <div className={styles.emptyState}>No projects match your search.</div>
+      {projects.length === 0 ? (
+        <div className={styles.emptyState}>{dict.portfolio.noProjects}</div>
+      ) : filtered.length === 0 ? (
+        <div className={styles.emptyState}>{dict.portfolio.noResults}</div>
       ) : compact ? (
         /* Compact (slider): flat 3-column grid, no featured layout */
         <div className={styles.regularGrid3}>
-          {filtered.map((project, i) => (
-            <ProjectCard key={project.id || i} project={project} index={i} scrollRoot={scrollRoot} />
+          {ordered.map((project, i) => (
+            <ProjectCard key={project.id || project.slug || i} project={project} index={i} scrollRoot={scrollRoot} />
           ))}
         </div>
       ) : (
@@ -235,7 +244,7 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
           {rest.length > 0 && (
             <div className={styles.masonryGrid}>
               {rest.map((project, i) => (
-                <ProjectCard key={project.id || i} project={project} index={i} scrollRoot={scrollRoot} />
+                <ProjectCard key={project.id || project.slug || i} project={project} index={i} scrollRoot={scrollRoot} />
               ))}
             </div>
           )}

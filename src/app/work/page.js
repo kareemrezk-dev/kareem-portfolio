@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import styles from './page.module.css'
 import WorkNavbar from '../../components/WorkNavbar'
+import WorkHeader from '../../components/WorkHeader'
 import WorkGrid from '../../components/WorkGrid'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -26,12 +27,7 @@ export default async function WorkPage() {
     <div className={styles.container}>
       <WorkNavbar />
 
-      <div className={styles.header}>
-        <h1 className={styles.title}>
-          Branding. Design. Websites.<br />
-          Find all my projects here.
-        </h1>
-      </div>
+      <WorkHeader />
 
       <WorkGrid projects={projects} />
     </div>

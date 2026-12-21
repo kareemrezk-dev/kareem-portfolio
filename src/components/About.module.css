@@ -108,8 +108,13 @@
   font-family: 'Cormorant Garamond', serif; font-weight: 300;
   font-size: clamp(40px, 4.5vw, 60px); line-height: 1.1; color: var(--text);
   margin-bottom: 24px;
+  overflow-wrap: break-word;
 }
-.heading em { font-style: italic; color: var(--em-color); }
+.heading em { font-style: italic; color: var(--em-color); margin-inline-start: 0.12em; }
+:global(html[dir="rtl"]) .heading {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
 
 .p { 
   font-size: 16.5px; 

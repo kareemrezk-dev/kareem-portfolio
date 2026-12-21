@@ -183,6 +183,16 @@
   100% { transform: translateX(0px); opacity: 0.6; }
 }
 
+:global(html[dir="rtl"]) .scrollHint {
+  right: auto;
+  left: 80px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:global(html[dir="rtl"]) .scrollArrowWrapper {
+  transform: scaleX(-1);
+}
+
 /* Simple & Chic Minimalist Background */
 .ambientBg {
   position: absolute;

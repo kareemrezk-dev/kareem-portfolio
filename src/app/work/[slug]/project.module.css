@@ -410,3 +410,50 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+/* ── RTL SUPPORT ── */
+:global(html[dir="rtl"]) .backArrow {
+  transform: scaleX(-1);
+}
+:global(html[dir="rtl"]) .title {
+  letter-spacing: 0;
+  line-height: 1.35;
+  padding-bottom: 0.08em;
+}
+:global(html[dir="rtl"]) .sidebarLabel,
+:global(html[dir="rtl"]) .backBtn,
+:global(html[dir="rtl"]) .tag,
+:global(html[dir="rtl"]) .link,
+:global(html[dir="rtl"]) .themeBtn,
+:global(html[dir="rtl"]) .placeholder {
+  letter-spacing: 0;
+  text-transform: none;
+}
+:global(html[dir="rtl"]) .link svg {
+  transform: scaleX(-1);
+}
+:global(html[dir="rtl"]) .link:hover svg {
+  transform: scaleX(-1) translate(4px, -4px);
+}
+:global(html[dir="rtl"]) .lightboxPrev {
+  left: auto;
+  right: 4vw;
+}
+:global(html[dir="rtl"]) .lightboxNext {
+  right: auto;
+  left: 4vw;
+}
+:global(html[dir="rtl"]) .lightboxPrev svg,
+:global(html[dir="rtl"]) .lightboxNext svg {
+  transform: scaleX(-1);
+}
+@media (max-width: 768px) {
+  :global(html[dir="rtl"]) .lightboxPrev {
+    left: auto;
+    right: 10px;
+  }
+  :global(html[dir="rtl"]) .lightboxNext {
+    right: auto;
+    left: 10px;
+  }
+}

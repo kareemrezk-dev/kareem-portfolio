@@ -2,11 +2,15 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import { useLanguage } from '../context/LanguageContext'
+import { dictionaries } from '../lib/dictionaries'
 import styles from '../app/work/[slug]/project.module.css'
 
 export default function ProjectGallery({ images, title, coverImage }) {
   const [isOpen, setIsOpen] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
+  const { lang } = useLanguage()
+  const dict = dictionaries[lang]
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -25,7 +29,7 @@ export default function ProjectGallery({ images, title, coverImage }) {
   }, [isOpen, images])
 
   if ((!images || images.length === 0) && !coverImage) {
-    return <div className={styles.placeholder}>Images coming soon</div>
+    return <div className={styles.placeholder}>{dict.portfolio.imagesComingSoon}</div>
   }
 
   if (!images || images.length === 0) return null
@@ -65,10 +69,10 @@ export default function ProjectGallery({ images, title, coverImage }) {
 
       {isOpen && (
         <div className={styles.lightbox} onClick={closeLightbox}>
-          <button className={styles.lightboxClose}>×</button>
+          <button className={styles.lightboxClose} aria-label={dict.portfolio.close}>×</button>
           
           {images.length > 1 && (
-            <button className={styles.lightboxPrev} onClick={prevImage}>
+            <button className={styles.lightboxPrev} onClick={prevImage} aria-label={dict.portfolio.prev}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
           )}
@@ -83,7 +87,7 @@ export default function ProjectGallery({ images, title, coverImage }) {
           </div>
           
           {images.length > 1 && (
-            <button className={styles.lightboxNext} onClick={nextImage}>
+            <button className={styles.lightboxNext} onClick={nextImage} aria-label={dict.portfolio.next}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           )}

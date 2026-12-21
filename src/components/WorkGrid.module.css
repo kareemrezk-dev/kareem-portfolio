@@ -462,6 +462,16 @@
   letter-spacing: 0.05em;
 }
 
+:global(html[dir="rtl"]) .statItem,
+:global(html[dir="rtl"]) .filterPill,
+:global(html[dir="rtl"]) .featuredBadge,
+:global(html[dir="rtl"]) .readMore,
+:global(html[dir="rtl"]) .emptyState,
+:global(html[dir="rtl"]) .searchInput {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* ─── Compact Mode (Slider) ──────────────────────────────── */
 
 /* Compact filter strip — border ends where the grid ends (matching padding-right) */

@@ -60,6 +60,7 @@ export default function About({ isActive }) {
             </div>
             <h2 className={styles.heading}>
               <WordReveal text={dict.portfolio.aboutLine1} isActive={isActive} delayStart={0.3} />
+              {' '}
               <em><WordReveal text={dict.portfolio.aboutLine2} isActive={isActive} delayStart={0.6} /></em>
             </h2>
             <div className={styles.spacer}></div>

@@ -1,9 +1,13 @@
 'use client'
 import { useState, useEffect } from 'react'
 import styles from './CairoTime.module.css'
+import { useLanguage } from '../context/LanguageContext'
+import { dictionaries } from '../lib/dictionaries'
 
 export default function CairoTime() {
   const [time, setTime] = useState('')
+  const { lang } = useLanguage()
+  const dict = dictionaries[lang]
 
   useEffect(() => {
     const updateTime = () => {
@@ -34,7 +38,7 @@ export default function CairoTime() {
             <path d="M3.5 8h17" />
           </svg>
         </span>
-        <span className={styles.label}>Cairo Time</span>
+        <span className={styles.label}>{dict.portfolio.cairoTime}</span>
       </div>
       <div className={styles.badge}>
         <span className={styles.time}>{time || '...'}</span>

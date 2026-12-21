@@ -29,3 +29,14 @@
   border-left: 1px solid rgba(200,168,106,0.35);
   transition: color 0.3s;
 }
+
+:global(html[dir="rtl"]) .arrow svg {
+  transform: scaleX(-1);
+}
+:global(html[dir="rtl"]) .label {
+  padding: 0 12px 0 0;
+  border-left: none;
+  border-right: 1px solid rgba(200,168,106,0.35);
+  letter-spacing: 0;
+  text-transform: none;
+}

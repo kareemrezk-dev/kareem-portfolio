@@ -59,6 +59,17 @@ export default function PortfolioSlider({ projects = [], initialSlide = 0 }) {
   // Keyboard
   useEffect(() => {
     const onKey = (e) => {
+      const target = e.target
+      const tag = target?.tagName
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable ||
+        target?.closest?.('[contenteditable="true"]')
+      ) {
+        return
+      }
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
     };

@@ -43,13 +43,22 @@
   font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--text-muted); text-decoration: none;
   transition: color 0.2s; position: relative;
+  padding-bottom: 6px;
 }
 .links a::after {
-  content: ""; position: absolute; bottom: -3px; left: 0;
-  width: 0; height: 0.5px; background: var(--gold); transition: width 0.3s;
+  content: ""; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: var(--gold); transition: width 0.3s;
 }
 .links a:hover, .links a.active { color: var(--text); }
 .links a:hover::after, .links a.active::after { width: 100%; }
+:global(html[dir="rtl"]) .links a {
+  letter-spacing: 0;
+  text-transform: none;
+}
+:global(html[dir="rtl"]) .links a::after {
+  left: auto;
+  right: 0;
+}
 
 .themeBtn {
   display: flex; align-items: center; gap: 9px;

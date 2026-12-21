@@ -134,7 +134,7 @@
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.submitBtn svg {
+.submitBtn .arrowIcon {
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -144,8 +144,23 @@
   color: var(--bg);
 }
 
-.submitBtn:hover svg {
+.submitBtn:hover .arrowIcon {
   transform: translateX(6px);
+}
+
+:global(html[dir="rtl"]) .arrowIcon {
+  transform: scaleX(-1);
+}
+
+:global(html[dir="rtl"]) .submitBtn:hover .arrowIcon {
+  transform: scaleX(-1) translateX(6px);
+}
+
+:global(html[dir="rtl"]) .submitBtn,
+:global(html[dir="rtl"]) .input::placeholder,
+:global(html[dir="rtl"]) .textarea::placeholder {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .footer {

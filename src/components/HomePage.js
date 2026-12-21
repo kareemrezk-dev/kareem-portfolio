@@ -86,6 +86,15 @@ function ArrowDownIcon() {
   )
 }
 
+function MailIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={styles.icon}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  )
+}
+
 export default function HomePage({ projects = [] }) {
   const { theme } = useTheme()
   const { lang, toggleLanguage } = useLanguage()
@@ -179,6 +188,8 @@ export default function HomePage({ projects = [] }) {
     { value: dict.home.proof2Value, label: dict.home.proof2Label },
     { value: dict.home.proof3Value, label: dict.home.proof3Label },
   ]
+
+  const year = new Date().getFullYear()
 
   return (
     <div className={styles.scrollRoot} ref={scrollRef} onScroll={handleScroll}>
@@ -456,6 +467,7 @@ export default function HomePage({ projects = [] }) {
                     {dict.contact.btn}
                   </a>
                   <a className={styles.emailLink} href={`mailto:${EMAIL}`}>
+                    <MailIcon />
                     {EMAIL}
                   </a>
                 </div>
@@ -491,14 +503,43 @@ export default function HomePage({ projects = [] }) {
       </main>
 
       <footer className={styles.footer}>
-        <div className={`${styles.sectionInner} ${styles.footerInner}`}>
-          <span>{dict.nav.name} — {dict.portfolio.copyYear}</span>
+        <div className={`${styles.sectionInner} ${styles.footerTop}`}>
+          <div className={styles.footerBrand}>
+            <span className={styles.footerName}>{dict.nav.name}</span>
+            <span className={styles.footerRole}>{dict.home.role}</span>
+          </div>
+
+          <nav className={styles.footerLinks} aria-label={dict.home.menu}>
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => handleNavClick(e, item.id)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div className={`${styles.sectionInner} ${styles.footerBottom}`}>
+          <span>© {year} {dict.nav.name}</span>
           <button type="button" className={styles.toTop} onClick={() => scrollTo('hero')}>
             {dict.home.backToTop}
             <span aria-hidden="true">↑</span>
           </button>
         </div>
       </footer>
+
+      <a
+        className={styles.floatingWa}
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={dict.home.whatsappCta}
+      >
+        <WhatsAppIcon size={24} />
+      </a>
     </div>
   )
 }

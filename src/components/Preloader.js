@@ -4,6 +4,9 @@ import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import styles from './Preloader.module.css'
 
+const PROGRESS_DURATION = 350 // ms
+const FADE_DURATION = 350 // ms — total 700ms, under the 800ms cap
+
 export default function Preloader() {
   const pathname = usePathname()
   const isAdmin = pathname?.startsWith('/admin')
@@ -22,27 +25,36 @@ export default function Preloader() {
       return
     }
 
-    // Simulate loading progress
+    // Skip entirely for users who prefer reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setLoading(false)
+      return
+    }
+
+    // Brief simulated loading progress
     let start = 0
-    const duration = 2000 // 2 seconds
-    const interval = 20 // update every 20ms
-    const step = 100 / (duration / interval)
+    const interval = 20
+    const step = 100 / (PROGRESS_DURATION / interval)
+    let fadeTimer = null
 
     const timer = setInterval(() => {
       start += step
       if (start >= 100) {
         setProgress(100)
         clearInterval(timer)
-        setTimeout(() => {
+        fadeTimer = setTimeout(() => {
           setLoading(false)
           sessionStorage.setItem('hasVisited', 'true')
-        }, 500) // slight delay to show 100% before fading out
+        }, FADE_DURATION)
       } else {
         setProgress(Math.floor(start))
       }
     }, interval)
 
-    return () => clearInterval(timer)
+    return () => {
+      clearInterval(timer)
+      if (fadeTimer) clearTimeout(fadeTimer)
+    }
   }, [isAdmin])
 
   // Skip rendering completely for admin routes (both server and client)

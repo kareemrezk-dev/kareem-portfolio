@@ -7,4 +7,7 @@ if (!supabaseUrl || !supabaseKey) {
   console.warn('Missing Supabase environment variables. Check your .env.local file.')
 }
 
-export const supabase = createClient(supabaseUrl, supabaseKey)
+// Export null when Supabase is not configured so builds and public pages stay safe.
+// Admin modules only use the client inside effects/handlers, never at module scope.
+export const supabase =
+  supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null

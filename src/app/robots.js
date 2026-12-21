@@ -3,8 +3,8 @@ export default function robots() {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/'], // Hide admin panel from search engines
+      disallow: ['/admin/', '/pricing'], // Keep admin and draft pricing page out of search results
     },
-    sitemap: 'https://kareemrezk.com/sitemap.xml',
+    sitemap: 'https://kareem-portfolio-lilac.vercel.app/sitemap.xml',
   }
 }

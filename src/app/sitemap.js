@@ -1,25 +1,41 @@
 import { createClient } from '@supabase/supabase-js'
 
+const SITE_URL = 'https://kareem-portfolio-lilac.vercel.app'
+
 export default async function sitemap() {
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  )
-
-  const { data: projects } = await supabase
-    .from('projects')
-    .select('slug, updated_at')
-
-  const projectUrls = (projects || []).map((project) => ({
-    url: `https://kareemrezk.com/work/${project.slug}`,
-    lastModified: project.updated_at || new Date(),
-  }))
-
-  return [
+  const staticUrls = [
     {
-      url: 'https://kareemrezk.com',
+      url: SITE_URL,
       lastModified: new Date(),
     },
-    ...projectUrls,
+    {
+      url: `${SITE_URL}/work`,
+      lastModified: new Date(),
+    },
   ]
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  if (!supabaseUrl || !supabaseKey) return staticUrls
+
+  try {
+    const supabase = createClient(supabaseUrl, supabaseKey)
+    const { data: projects, error } = await supabase
+      .from('projects')
+      .select('slug, updated_at')
+
+    if (error || !projects) return staticUrls
+
+    const projectUrls = projects
+      .filter((project) => project.slug)
+      .map((project) => ({
+        url: `${SITE_URL}/work/${project.slug}`,
+        lastModified: project.updated_at || new Date(),
+      }))
+
+    return [...staticUrls, ...projectUrls]
+  } catch {
+    return staticUrls
+  }
 }

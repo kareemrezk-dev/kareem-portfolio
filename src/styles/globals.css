@@ -95,6 +95,14 @@ html, body {
   transition: background 0.4s, color 0.4s;
 }
 
+/* Arabic typography — IBM Plex Sans Arabic loaded via next/font in layout.js.
+   High specificity overrides the Latin font stacks hard-coded in CSS Modules.
+   Latin glyphs fall back to DM Sans because only the Arabic subset is loaded. */
+html[lang="ar"] body,
+html[lang="ar"] body * {
+  font-family: var(--font-ibm-plex-arabic), 'DM Sans', sans-serif;
+}
+
 /* Global Status Badge */
 .availableBadge {
   display: inline-flex;

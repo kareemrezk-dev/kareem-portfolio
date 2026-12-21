@@ -236,14 +236,14 @@ export const dictionaries = {
       viewAllProjects: "View all projects",
       emailLabel: "Email",
       backToTop: "Back to top",
-      proof1Value: "88",
-      proof1Label: "Qualified leads from one real-estate campaign",
+      proof1Value: "+250",
+      proof1Label: "Leads and conversations from real-estate campaigns",
       proof2Value: "4",
       proof2Label: "Web products built and deployed",
       proof3Value: "AR / EN",
       proof3Label: "Bilingual sites with full RTL support",
       caseTitle: "Osoul Mall — lead generation campaign",
-      caseBody: "A Meta Ads and ManyChat lead-generation campaign for commercial, administrative, and medical units in 10th of Ramadan, targeting Cairo, Sharqia, and the New Administrative Capital (25+). Result: 88 leads.",
+      caseBody: "A Meta Ads and ManyChat lead-generation campaign for commercial, administrative, and medical units in 10th of Ramadan, targeting Cairo, Sharqia, and the New Administrative Capital (25+). Result: 250+ leads and conversations.",
       caseCta: "Want results like this? Chat on WhatsApp"
     }
   },
@@ -485,14 +485,14 @@ export const dictionaries = {
       viewAllProjects: "شوف كل المشاريع",
       emailLabel: "البريد الإلكتروني",
       backToTop: "ارجع لفوق",
-      proof1Value: "88",
-      proof1Label: "عميل محتمل من حملة عقارية واحدة",
+      proof1Value: "+250",
+      proof1Label: "عميل محتمل ومحادثة من حملات عقارية",
       proof2Value: "4",
       proof2Label: "منتجات ويب مبنية ومنشورة",
       proof3Value: "AR / EN",
       proof3Label: "مواقع ثنائية اللغة بدعم RTL كامل",
       caseTitle: "Osoul Mall — حملة توليد عملاء محتملين",
-      caseBody: "حملة توليد عملاء محتملين بإعلانات Meta وManyChat لوحدات تجارية وإدارية وطبية في العاشر من رمضان، باستهداف القاهرة والشرقية والعاصمة الإدارية الجديدة (25+). النتيجة: 88 عميل محتمل.",
+      caseBody: "حملة توليد عملاء محتملين بإعلانات Meta و ManyChat لوحدات تجارية وإدارية وطبية في العاشر من رمضان، باستهداف القاهرة والشرقية والعاصمة الإدارية الجديدة \u2066(25+)\u2069. النتيجة: أكتر من 250 عميل محتمل ومحادثة.",
       caseCta: "عايز نتيجة زي دي؟ كلمني واتساب"
     }
   }

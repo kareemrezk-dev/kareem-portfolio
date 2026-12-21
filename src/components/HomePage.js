@@ -174,6 +174,12 @@ export default function HomePage({ projects = [] }) {
     dict.contact.p5,
   ]
 
+  const proofItems = [
+    { value: dict.home.proof1Value, label: dict.home.proof1Label },
+    { value: dict.home.proof2Value, label: dict.home.proof2Label },
+    { value: dict.home.proof3Value, label: dict.home.proof3Label },
+  ]
+
   return (
     <div className={styles.scrollRoot} ref={scrollRef} onScroll={handleScroll}>
       <header className={styles.nav} dir="ltr">
@@ -310,6 +316,18 @@ export default function HomePage({ projects = [] }) {
           </div>
         </section>
 
+        {/* PROOF STRIP */}
+        <section className={styles.proof}>
+          <ul className={styles.proofInner}>
+            {proofItems.map((item) => (
+              <li key={item.label} className={styles.proofItem}>
+                <strong className={styles.proofValue} dir="ltr">{item.value}</strong>
+                <span className={styles.proofLabel}>{item.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* SELECTED PROJECTS */}
         <section id="projects" className={styles.section} ref={setSectionRef('projects')}>
           <div className={styles.sectionInner}>
@@ -338,6 +356,27 @@ export default function HomePage({ projects = [] }) {
             </div>
 
             <p className={styles.sectionNote}>{dict.services.micro}</p>
+          </div>
+        </section>
+
+        {/* OSOUL MALL CASE STUDY */}
+        <section id="case-study" className={styles.section} aria-labelledby="case-study-title">
+          <div className={styles.sectionInner}>
+            <article className={styles.caseCard}>
+              <h2 id="case-study-title" className={styles.caseTitle}>{dict.home.caseTitle}</h2>
+              <p className={styles.caseBody}>{dict.home.caseBody}</p>
+              <div className={styles.caseActions}>
+                <a
+                  className={styles.btnPrimary}
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon />
+                  {dict.home.caseCta}
+                </a>
+              </div>
+            </article>
           </div>
         </section>
 

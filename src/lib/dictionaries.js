@@ -235,7 +235,16 @@ export const dictionaries = {
       projectsSub: "A selection of recent projects — from idea to launch.",
       viewAllProjects: "View all projects",
       emailLabel: "Email",
-      backToTop: "Back to top"
+      backToTop: "Back to top",
+      proof1Value: "88",
+      proof1Label: "Qualified leads from one real-estate campaign",
+      proof2Value: "4",
+      proof2Label: "Web products built and deployed",
+      proof3Value: "AR / EN",
+      proof3Label: "Bilingual sites with full RTL support",
+      caseTitle: "Osoul Mall — lead generation campaign",
+      caseBody: "A Meta Ads and ManyChat lead-generation campaign for commercial, administrative, and medical units in 10th of Ramadan, targeting Cairo, Sharqia, and the New Administrative Capital (25+). Result: 88 leads.",
+      caseCta: "Want results like this? Chat on WhatsApp"
     }
   },
   ar: {
@@ -475,7 +484,16 @@ export const dictionaries = {
       projectsSub: "مختارات من أحدث المشاريع، من أول الفكرة لحد الإطلاق.",
       viewAllProjects: "شوف كل المشاريع",
       emailLabel: "البريد الإلكتروني",
-      backToTop: "ارجع لفوق"
+      backToTop: "ارجع لفوق",
+      proof1Value: "88",
+      proof1Label: "عميل محتمل من حملة عقارية واحدة",
+      proof2Value: "4",
+      proof2Label: "منتجات ويب مبنية ومنشورة",
+      proof3Value: "AR / EN",
+      proof3Label: "مواقع ثنائية اللغة بدعم RTL كامل",
+      caseTitle: "Osoul Mall — حملة توليد عملاء محتملين",
+      caseBody: "حملة توليد عملاء محتملين بإعلانات Meta وManyChat لوحدات تجارية وإدارية وطبية في العاشر من رمضان، باستهداف القاهرة والشرقية والعاصمة الإدارية الجديدة (25+). النتيجة: 88 عميل محتمل.",
+      caseCta: "عايز نتيجة زي دي؟ كلمني واتساب"
     }
   }
 }

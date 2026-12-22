@@ -35,6 +35,9 @@ const TOOLS = [
   'Illustrator',
   'Antigravity',
   'OpenCode',
+  'ChatGPT',
+  'Claude',
+  'Gemini',
 ]
 
 const SOCIALS = [
@@ -96,7 +99,7 @@ function MailIcon() {
 }
 
 export default function HomePage({ projects = [] }) {
-  const { theme } = useTheme()
+  const { theme, toggleTheme } = useTheme()
   const { lang, toggleLanguage } = useLanguage()
   const dict = dictionaries[lang]
 
@@ -225,6 +228,17 @@ export default function HomePage({ projects = [] }) {
             aria-label={dict.portfolio.langToggle}
           >
             {dict.portfolio.langToggle}
+          </button>
+          <button
+            type="button"
+            className={styles.themeBtn}
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? dict.portfolio.themeDark : dict.portfolio.themeLight}
+            title={theme === 'light' ? dict.portfolio.themeDark : dict.portfolio.themeLight}
+          >
+            <span className={styles.themeTrack} aria-hidden="true">
+              <span className={`${styles.themeThumb} ${theme === 'light' ? styles.themeThumbOn : ''}`} />
+            </span>
           </button>
           <a
             className={styles.navWa}
@@ -424,7 +438,7 @@ export default function HomePage({ projects = [] }) {
               <div>
                 <h3 className={styles.groupLabel}>{dict.portfolio.aboutSkills}</h3>
                 <div className={styles.tags}>
-                  {SKILLS.map((skill) => (
+                  {[...SKILLS, dict.portfolio.aiSkill].map((skill) => (
                     <span key={skill} className={styles.tag}>{skill}</span>
                   ))}
                 </div>

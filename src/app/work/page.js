@@ -4,6 +4,8 @@ import WorkNavbar from '../../components/WorkNavbar'
 import WorkHeader from '../../components/WorkHeader'
 import WorkGrid from '../../components/WorkGrid'
 
+export const revalidate = 60
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 

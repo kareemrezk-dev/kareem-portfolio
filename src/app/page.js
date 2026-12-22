@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js'
 import HomePage from '../components/HomePage'
 
+export const revalidate = 60
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 

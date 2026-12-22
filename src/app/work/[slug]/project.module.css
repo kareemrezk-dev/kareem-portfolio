@@ -44,60 +44,10 @@
   border-color: var(--gold);
 }
 
-/* Theme Toggle Button */
-.themeBtn {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  transition: color 0.3s;
-  padding: 0;
-  margin-left: auto; /* Push it to the right */
+/* Theme Toggle Slot */
+.themeSlot {
+  margin-inline-start: auto;
   pointer-events: auto;
-}
-.themeBtn:hover {
-  color: var(--gold);
-}
-.track {
-  width: 44px;
-  height: 24px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  position: relative;
-  flex-shrink: 0;
-  transition:
-    background 0.4s,
-    border-color 0.4s;
-  backdrop-filter: blur(8px);
-}
-:global(body.light) .track {
-  background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(0, 0, 0, 0.2);
-}
-.thumb {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--gold);
-  top: 3px;
-  left: 3px;
-  transition:
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background 0.4s;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
-}
-.thumbOn {
-  transform: translateX(20px);
-  background: #1a1410;
 }
 
 /* ── TYPOGRAPHY HERO ── */
@@ -424,7 +374,6 @@
 :global(html[dir="rtl"]) .backBtn,
 :global(html[dir="rtl"]) .tag,
 :global(html[dir="rtl"]) .link,
-:global(html[dir="rtl"]) .themeBtn,
 :global(html[dir="rtl"]) .placeholder {
   letter-spacing: 0;
   text-transform: none;

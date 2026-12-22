@@ -1,11 +1,10 @@
 'use client'
-import { useTheme } from '../context/ThemeContext'
 import { useLanguage } from '../context/LanguageContext'
 import { dictionaries } from '../lib/dictionaries'
+import ThemeToggle from './ThemeToggle'
 import styles from './Navbar.module.css'
 
 export default function Navbar({ goTo, current }) {
-  const { theme, toggleTheme } = useTheme()
   const { lang, toggleLanguage } = useLanguage()
   const dict = dictionaries[lang]
 
@@ -54,15 +53,10 @@ export default function Navbar({ goTo, current }) {
           */}
         </ul>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <button className={styles.themeBtn} onClick={toggleLanguage} style={{ padding: '6px 12px', background: 'var(--gold)', color: '#000', borderRadius: '4px', border: 'none', fontWeight: 'bold', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px' }}>
+          <button className={styles.langBtn} onClick={toggleLanguage} style={{ padding: '6px 12px', background: 'var(--gold)', color: '#000', borderRadius: '4px', border: 'none', fontWeight: 'bold', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px' }}>
             {dict.portfolio.langToggle}
           </button>
-          <button className={styles.themeBtn} onClick={toggleTheme}>
-            <div className={styles.track}>
-              <div className={`${styles.thumb} ${theme === 'light' ? styles.thumbOn : ''}`} />
-            </div>
-            <span>{theme === 'light' ? dict.portfolio.themeDark : dict.portfolio.themeLight}</span>
-          </button>
+          <ThemeToggle />
         </div>
       </div>
     </nav>

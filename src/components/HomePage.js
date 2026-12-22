@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext'
 import { useLanguage } from '../context/LanguageContext'
 import { dictionaries } from '../lib/dictionaries'
 import SelectedProjects from './SelectedProjects'
+import ThemeToggle from './ThemeToggle'
 import styles from './HomePage.module.css'
 
 const WHATSAPP_URL = 'https://wa.me/201009471451'
@@ -99,7 +100,7 @@ function MailIcon() {
 }
 
 export default function HomePage({ projects = [] }) {
-  const { theme, toggleTheme } = useTheme()
+  const { theme } = useTheme()
   const { lang, toggleLanguage } = useLanguage()
   const dict = dictionaries[lang]
 
@@ -124,16 +125,12 @@ export default function HomePage({ projects = [] }) {
     scrollTo(id)
   }
 
-  // Support legacy links like /?slide=1 (used by "Back to Work") and #hash links.
+  // Scroll to the section referenced by the URL hash on initial load.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const slide = parseInt(params.get('slide'), 10)
-    const slideMap = { 1: 'projects', 2: 'about', 3: 'contact' }
     const hash = window.location.hash.replace('#', '')
-    const target = slideMap[slide] || (SECTION_IDS.includes(hash) ? hash : null)
-    if (!target) return
+    if (!SECTION_IDS.includes(hash)) return
     const frame = requestAnimationFrame(() => {
-      const el = sectionRefs.current[target]
+      const el = sectionRefs.current[hash]
       if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' })
     })
     return () => cancelAnimationFrame(frame)
@@ -229,17 +226,7 @@ export default function HomePage({ projects = [] }) {
           >
             {dict.portfolio.langToggle}
           </button>
-          <button
-            type="button"
-            className={styles.themeBtn}
-            onClick={toggleTheme}
-            aria-label={theme === 'light' ? dict.portfolio.themeDark : dict.portfolio.themeLight}
-            title={theme === 'light' ? dict.portfolio.themeDark : dict.portfolio.themeLight}
-          >
-            <span className={styles.themeTrack} aria-hidden="true">
-              <span className={`${styles.themeThumb} ${theme === 'light' ? styles.themeThumbOn : ''}`} />
-            </span>
-          </button>
+          <ThemeToggle />
           <a
             className={styles.navWa}
             href={WHATSAPP_URL}

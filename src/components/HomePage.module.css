@@ -284,6 +284,12 @@
   }
 }
 
+/* Remove doubled gap before the case-study and contact cards */
+.section[id="services"],
+.section[id="about"] {
+  padding-bottom: 0;
+}
+
 .sectionAlt {
   background: linear-gradient(180deg, transparent, rgba(200, 168, 106, 0.03), transparent);
 }

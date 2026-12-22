@@ -167,6 +167,42 @@ html[lang="ar"] body * {
   100% { transform: scale(2.5); opacity: 0; }
 }
 
+/* Theme Switch Wave (View Transitions API) */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  clip-path: inset(0 0 100% 0);
+  animation: themeWaveReveal 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes themeWaveReveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
 /* Image Protection */
 img {
   -webkit-user-drag: none;
@@ -198,7 +234,7 @@ img {
     overflow: visible !important;
   }
 
-  /* Unravel the horizontal slider to be a basic vertical block */
+  /* Legacy horizontal-slider print reset */
   [class*="slidesWrap"] {
     position: static !important;
     display: block !important;
@@ -207,7 +243,7 @@ img {
     transform: none !important;
   }
 
-  /* Make each slide a full-width block that page breaks nicely */
+  /* Legacy slide blocks page-break cleanly */
   [class*="slide"] {
     position: relative !important;
     display: block !important;

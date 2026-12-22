@@ -36,7 +36,7 @@ function useReveal(scrollRoot) {
       {
         threshold: 0.05,
         rootMargin: '50px',
-        // Use the scrollable content div as root when inside the slider
+        // Use a custom scroll container as the observer root when provided
         root: scrollRoot?.current ?? null,
       }
     )
@@ -132,7 +132,7 @@ function ProjectCard({ project, index, scrollRoot }) {
 /* ─── main export ────────────────────────────────────────── */
 
 /**
- * WorkGrid — reusable in both Home Slider and /work page.
+ * WorkGrid — project grid used on the /work page.
  * compact=true → hides search, uses compact featured layout, 3-col grid
  */
 export default function WorkGrid({ projects = [], scrollRoot, compact = false }) {
@@ -177,7 +177,7 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
 
   return (
     <>
-      {/* Stats Bar — hidden in compact/slider mode and when there are no projects */}
+      {/* Stats Bar — hidden in compact mode and when there are no projects */}
       {!compact && projects.length > 0 && (
         <div className={styles.statsBar}>
           <span className={styles.statItem}><strong>{projects.length}</strong> {dict.portfolio.projectsCount}</span>
@@ -204,7 +204,7 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
               </button>
             ))}
           </div>
-          {/* Search hidden in compact (slider) mode */}
+          {/* Search hidden in compact mode */}
           {!compact && (
             <div className={styles.searchWrap}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.45 }}>
@@ -228,7 +228,7 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
       ) : filtered.length === 0 ? (
         <div className={styles.emptyState}>{dict.portfolio.noResults}</div>
       ) : compact ? (
-        /* Compact (slider): flat 3-column grid, no featured layout */
+        /* Compact: flat 3-column grid, no featured layout */
         <div className={styles.regularGrid3}>
           {ordered.map((project, i) => (
             <ProjectCard key={project.id || project.slug || i} project={project} index={i} scrollRoot={scrollRoot} />

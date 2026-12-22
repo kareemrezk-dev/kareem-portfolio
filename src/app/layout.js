@@ -64,7 +64,6 @@ export default function RootLayout({ children }) {
                 const theme = localStorage.getItem('theme') || 'dark';
                 const lang = localStorage.getItem('language') || 'en';
                 document.documentElement.setAttribute('data-theme', theme);
-                if (theme === 'light') document.body.classList.add('light');
                 document.documentElement.setAttribute('lang', lang);
                 document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
               } catch (e) {}
@@ -73,6 +72,11 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { if ((localStorage.getItem('theme') || 'dark') === 'light') document.body.classList.add('light'); } catch (e) {}`,
+          }}
+        />
         <LanguageProvider>
           <ThemeProvider>
             <Preloader />

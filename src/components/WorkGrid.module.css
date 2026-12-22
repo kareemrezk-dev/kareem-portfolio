@@ -1,6 +1,6 @@
 /* =========================================================
    WorkGrid.module.css — shared styles for the WorkGrid
-   component, used in both the Home slider and /work page.
+   component, used on the /work page.
    ========================================================= */
 
 /* ─── Stats Bar ─────────────────────────────────────────── */
@@ -472,7 +472,7 @@
   text-transform: none;
 }
 
-/* ─── Compact Mode (Slider) ──────────────────────────────── */
+/* ─── Compact Mode ───────────────────────────────────────── */
 
 /* Compact filter strip — border ends where the grid ends (matching padding-right) */
 .filterStripCompact {
@@ -481,12 +481,12 @@
   margin-bottom: 20px;
 }
 
-/* Wraps featured card and caps its right edge away from marquee */
+/* Wraps the featured card and caps its right edge within the compact layout */
 .featuredCompactWrap {
   padding-right: 0;
 }
 
-/* Compact featured card — horizontal but scaled down for the slide */
+/* Compact featured card — horizontal but scaled down for compact layout */
 .featuredCardCompact {
   grid-template-columns: 5fr 4fr;
   gap: 20px;
@@ -513,16 +513,16 @@
   font-size: 2rem;
 }
 
-/* Strict 3-column grid (used in slider compact mode) */
+/* Strict 3-column grid (used in compact mode) */
 .regularGrid3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  padding-right: 80px; /* Keep cards away from the MY WORK marquee */
+  padding-right: 80px; /* Keep cards inset from the right edge */
   padding-bottom: 60px;
 }
 
-/* Smaller image + tighter padding for cards inside the slider */
+/* Smaller image + tighter padding for cards inside the compact grid */
 .regularGrid3 .card {
   padding: 12px 12px 18px 12px;
 }

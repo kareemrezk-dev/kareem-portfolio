@@ -18,11 +18,17 @@ const nextConfig = {
       },
     ],
   },
-  async rewrites() {
+  async redirects() {
     return [
       {
         source: '/pricing',
-        destination: '/pricing.html',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/pricing.html',
+        destination: '/',
+        permanent: false,
       },
     ]
   },

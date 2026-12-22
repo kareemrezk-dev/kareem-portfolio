@@ -3,7 +3,7 @@ export default function robots() {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/pricing'], // Keep admin and draft pricing page out of search results
+      disallow: ['/admin/'], // Keep admin out of search results
     },
     sitemap: 'https://kareemrezk.cv/sitemap.xml',
   }

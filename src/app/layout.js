@@ -62,7 +62,14 @@ export default function RootLayout({ children }) {
             __html: `
               try {
                 const theme = localStorage.getItem('theme') || 'dark';
-                const lang = localStorage.getItem('language') || 'en';
+                const savedLang = localStorage.getItem('language');
+                let lang = savedLang === 'ar' || savedLang === 'en' ? savedLang : null;
+                if (!lang) {
+                  const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+                    ? navigator.languages
+                    : [navigator.language || ''];
+                  lang = browserLangs.some((l) => typeof l === 'string' && l.toLowerCase().startsWith('ar')) ? 'ar' : 'en';
+                }
                 document.documentElement.setAttribute('data-theme', theme);
                 document.documentElement.setAttribute('lang', lang);
                 document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');

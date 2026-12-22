@@ -187,13 +187,26 @@ html.theme-transitioning *::after {
 
 ::view-transition-new(root) {
   z-index: 2;
-  clip-path: circle(0% at 50% 50%);
-  animation: themeCircleReveal 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 80%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side at 50% 50%, #000 80%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-size: 0vmax 0vmax;
+  mask-size: 0vmax 0vmax;
+  animation: themeWaveReveal 1600ms cubic-bezier(0.45, 0, 0.25, 1) both;
 }
 
-@keyframes themeCircleReveal {
-  from { clip-path: circle(0% at 50% 50%); }
-  to { clip-path: circle(150% at 50% 50%); }
+@keyframes themeWaveReveal {
+  from {
+    -webkit-mask-size: 0vmax 0vmax;
+    mask-size: 0vmax 0vmax;
+  }
+  to {
+    -webkit-mask-size: 200vmax 200vmax;
+    mask-size: 200vmax 200vmax;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

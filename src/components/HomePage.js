@@ -106,6 +106,7 @@ export default function HomePage({ projects = [] }) {
 
   const scrollRef = useRef(null)
   const sectionRefs = useRef({})
+  const portraitRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('hero')
 
@@ -135,6 +136,29 @@ export default function HomePage({ projects = [] }) {
     })
     return () => cancelAnimationFrame(frame)
   }, [])
+
+  // Preload and decode the opposite-theme portrait on idle so the theme
+  // switch's View Transition never waits on a new image fetch or decode.
+  useEffect(() => {
+    const el = portraitRef.current
+    if (!el) return
+    const currentFile = theme === 'light' ? 'kareem-light.png' : 'kareem.png'
+    const nextFile = theme === 'light' ? 'kareem.png' : 'kareem-light.png'
+    const preload = () => {
+      const img = document.createElement('img')
+      if (el.sizes) img.sizes = el.sizes
+      if (el.srcset) img.srcset = el.srcset.split(currentFile).join(nextFile)
+      const currentSrc = el.currentSrc || el.src || ''
+      if (currentSrc) img.src = currentSrc.split(currentFile).join(nextFile)
+      if (typeof img.decode === 'function') img.decode().catch(() => {})
+    }
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preload, { timeout: 1500 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = setTimeout(preload, 400)
+    return () => clearTimeout(id)
+  }, [theme])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -315,6 +339,7 @@ export default function HomePage({ projects = [] }) {
               <div className={styles.portraitFrame}>
                 <div className={styles.portraitClip}>
                   <Image
+                    ref={portraitRef}
                     src={theme === 'light' ? '/kareem-light.png' : '/kareem.png'}
                     alt={dict.nav.name}
                     fill

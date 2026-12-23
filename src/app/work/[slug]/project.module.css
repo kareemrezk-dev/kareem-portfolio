@@ -70,13 +70,12 @@
 
 /* ── RESTRICTED COVER IMAGE ── */
 .coverWrap {
-  position: relative;
+  --frame-radius: 16px;
+  --frame-pad: 10px;
   width: 90vw;
   max-width: 1000px;
   aspect-ratio: 16 / 9;
   margin: 0 auto;
-  border-radius: 16px;
-  overflow: hidden;
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
 }
 
@@ -115,8 +114,9 @@
     font-size: clamp(32px, 10vw, 110px);
   }
   .coverWrap {
+    --frame-radius: 12px;
+    --frame-pad: 7px;
     aspect-ratio: 4 / 3;
-    border-radius: 12px;
   }
   .contentContainer {
     gap: 40px;
@@ -273,12 +273,11 @@
   gap: 24px;
 }
 .galleryImageWrap {
+  --frame-radius: 16px;
+  --frame-pad: 8px;
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  background: var(--tag-bg);
-  border-radius: 16px;
-  overflow: hidden;
   cursor: zoom-in;
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }

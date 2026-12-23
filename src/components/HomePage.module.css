@@ -697,6 +697,12 @@
   filter: brightness(0.97) contrast(1.03);
 }
 
+@media (max-width: 767px) {
+  .heroVisual {
+    display: none;
+  }
+}
+
 /* ─── Proof Strip ────────────────────────────────────────── */
 .proof {
   position: relative;

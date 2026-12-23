@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import ProjectNav from './ProjectNav';
 import ProjectGallery from './ProjectGallery';
+import ProjectFrame from './ProjectFrame';
 import { useLanguage } from '../context/LanguageContext';
 import { dictionaries } from '../lib/dictionaries';
 import styles from '../app/work/[slug]/project.module.css';
@@ -43,15 +43,13 @@ export default function ProjectDetail({ project }) {
 
       {/* RESTRICTED COVER IMAGE */}
       {project.cover_image && (
-        <div className={styles.coverWrap}>
-          <Image
-            src={project.cover_image}
-            alt={`${title} Cover`}
-            fill
-            className={styles.coverImg}
-            priority
-          />
-        </div>
+        <ProjectFrame
+          src={project.cover_image}
+          alt={`${title} Cover`}
+          className={styles.coverWrap}
+          imageClassName={styles.coverImg}
+          priority
+        />
       )}
 
       {/* TWO-COLUMN SPLIT LAYOUT */}

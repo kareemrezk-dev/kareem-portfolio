@@ -428,21 +428,13 @@ export default function HomePage({ projects = [] }) {
             </header>
 
             <div className={styles.aboutText}>
-              {lang === 'ar' ? (
-                <p>{dict.portfolio.aboutP1_full}</p>
-              ) : (
-                <p>
-                  {dict.portfolio.aboutP1_1}
-                  <strong>{dict.nav.name}</strong>
-                  {dict.portfolio.aboutP1_2}
-                  <strong>{dict.portfolio.role2}</strong>
-                  {dict.portfolio.aboutP1_3}
-                  <strong>{dict.portfolio.role1}</strong>
-                  {dict.portfolio.aboutP1_4}
-                  <strong>{dict.portfolio.role3}</strong>
-                  {dict.portfolio.aboutP1_5}
-                </p>
-              )}
+              <p>
+                {dict.portfolio.aboutP1_1}
+                <strong>{dict.nav.name}</strong>
+                {dict.portfolio.aboutP1_2}
+                <strong>{dict.portfolio.aboutP1_role}</strong>
+                {dict.portfolio.aboutP1_3}
+              </p>
               <p>{dict.portfolio.aboutP2}</p>
             </div>
 

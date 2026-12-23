@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import ProjectFrame from './ProjectFrame'
 import { useLanguage } from '../context/LanguageContext'
 import { dictionaries } from '../lib/dictionaries'
 import styles from '../app/work/[slug]/project.module.css'
@@ -55,15 +56,15 @@ export default function ProjectGallery({ images, title, coverImage }) {
     <>
       <div className={styles.gallery}>
         {images.map((url, i) => (
-          <div key={i} className={styles.galleryImageWrap} onClick={() => openLightbox(i)}>
-            <Image
-              src={url}
-              alt={`${title} gallery image ${i + 1}`}
-              width={1400}
-              height={900}
-              className={styles.galleryImg}
-            />
-          </div>
+          <ProjectFrame
+            key={i}
+            src={url}
+            alt={`${title} gallery image ${i + 1}`}
+            sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 45vw"
+            className={styles.galleryImageWrap}
+            imageClassName={styles.galleryImg}
+            onClick={() => openLightbox(i)}
+          />
         ))}
       </div>
 

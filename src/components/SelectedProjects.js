@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { useLanguage } from '../context/LanguageContext'
 import { dictionaries } from '../lib/dictionaries'
+import ProjectFrame from './ProjectFrame'
 import styles from './SelectedProjects.module.css'
 
 const MAX_OTHERS = 4
@@ -115,19 +115,14 @@ function FeaturedProject({ project, dict, lang }) {
 
   return (
     <Link href={`/work/${project.slug}`} className={styles.featured}>
-      <div className={styles.featuredMedia}>
-        {project.cover_image ? (
-          <Image
-            src={project.cover_image}
-            alt={title}
-            fill
-            sizes="(max-width: 900px) 100vw, 55vw"
-            className={styles.image}
-          />
-        ) : (
-          <div className={styles.noImage}>{dict.portfolio.noImage}</div>
-        )}
-      </div>
+      <ProjectFrame
+        src={project.cover_image}
+        alt={title}
+        sizes="(max-width: 900px) 100vw, 55vw"
+        className={styles.featuredMedia}
+        imageClassName={styles.image}
+        placeholder={<div className={styles.noImage}>{dict.portfolio.noImage}</div>}
+      />
 
       <div className={styles.featuredBody}>
         <span className={styles.featuredBadge}>
@@ -160,19 +155,14 @@ function ProjectCard({ project, dict, lang }) {
 
   return (
     <Link href={`/work/${project.slug}`} className={styles.card}>
-      <div className={styles.cardMedia}>
-        {project.cover_image ? (
-          <Image
-            src={project.cover_image}
-            alt={title}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={styles.image}
-          />
-        ) : (
-          <div className={styles.noImage}>{dict.portfolio.noImage}</div>
-        )}
-      </div>
+      <ProjectFrame
+        src={project.cover_image}
+        alt={title}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className={styles.cardMedia}
+        imageClassName={styles.image}
+        placeholder={<div className={styles.noImage}>{dict.portfolio.noImage}</div>}
+      />
 
       <div className={styles.cardBody}>
         <span className={styles.category}>{mainTag}</span>

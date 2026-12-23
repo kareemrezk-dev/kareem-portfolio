@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import styles from './WorkGrid.module.css'
+import ProjectFrame from './ProjectFrame'
 import { useLanguage } from '../context/LanguageContext'
 import { dictionaries } from '../lib/dictionaries'
 
@@ -66,13 +66,13 @@ function FeaturedCard({ project, scrollRoot, compact = false }) {
   return (
     <RevealCard delay={0} scrollRoot={scrollRoot}>
       <Link href={`/work/${project.slug}`} className={styles.featuredCard} style={{ gridTemplateColumns: compact ? '5fr 4fr' : undefined }}>
-        <div className={styles.featuredImageContainer}>
-          {project.cover_image ? (
-            <Image src={project.cover_image} alt={title} fill className={styles.featuredImage} />
-          ) : (
-            <div className={styles.featuredImage} style={{ background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{dict.portfolio.noImage}</div>
-          )}
-        </div>
+        <ProjectFrame
+          src={project.cover_image}
+          alt={title}
+          className={styles.featuredImageContainer}
+          imageClassName={styles.featuredImage}
+          placeholder={<div className={styles.fallback}>{dict.portfolio.noImage}</div>}
+        />
         <div className={styles.featuredContent}>
           <div className={styles.featuredBadge}>
             <span className={styles.featuredDot} />
@@ -104,13 +104,13 @@ function ProjectCard({ project, index, scrollRoot }) {
   return (
     <RevealCard delay={(index % 3) * 150} scrollRoot={scrollRoot}>
       <Link href={`/work/${project.slug}`} className={styles.card}>
-        <div className={styles.imageContainer}>
-          {project.cover_image ? (
-            <Image src={project.cover_image} alt={title} fill className={styles.image} />
-          ) : (
-            <div className={styles.image} style={{ background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{dict.portfolio.noImage}</div>
-          )}
-        </div>
+        <ProjectFrame
+          src={project.cover_image}
+          alt={title}
+          className={styles.imageContainer}
+          imageClassName={styles.image}
+          placeholder={<div className={styles.fallback}>{dict.portfolio.noImage}</div>}
+        />
         <div className={styles.cardContent}>
           <span className={`${styles.category} ${getCategoryClass(mainTag)}`}>{mainTag}</span>
           <h3 className={styles.cardTitle}>{title}</h3>

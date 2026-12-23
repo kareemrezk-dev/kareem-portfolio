@@ -254,6 +254,7 @@ export default function HomePage({ projects = [] }) {
           <a
             className={styles.navWa}
             href={WHATSAPP_URL}
+            data-umami-event="whatsapp-click"
             target="_blank"
             rel="noopener noreferrer"
             aria-label={dict.home.whatsappCta}
@@ -323,6 +324,7 @@ export default function HomePage({ projects = [] }) {
                 <a
                   className={styles.btnSecondary}
                   href={WHATSAPP_URL}
+                  data-umami-event="whatsapp-click"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -406,6 +408,7 @@ export default function HomePage({ projects = [] }) {
                 <a
                   className={styles.btnPrimary}
                   href={WHATSAPP_URL}
+                  data-umami-event="whatsapp-click"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -478,13 +481,14 @@ export default function HomePage({ projects = [] }) {
                   <a
                     className={styles.btnPrimary}
                     href={WHATSAPP_URL}
+                    data-umami-event="whatsapp-click"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <WhatsAppIcon />
                     {dict.contact.btn}
                   </a>
-                  <a className={styles.emailLink} href={`mailto:${EMAIL}`}>
+                  <a className={styles.emailLink} href={`mailto:${EMAIL}`} data-umami-event="email-click">
                     <MailIcon />
                     {EMAIL}
                   </a>
@@ -493,7 +497,7 @@ export default function HomePage({ projects = [] }) {
 
               <aside className={styles.contactSide}>
                 <span className={styles.contactLabel}>{dict.home.emailLabel}</span>
-                <a className={styles.contactEmail} href={`mailto:${EMAIL}`}>
+                <a className={styles.contactEmail} href={`mailto:${EMAIL}`} data-umami-event="email-click">
                   {EMAIL}
                 </a>
 
@@ -552,6 +556,7 @@ export default function HomePage({ projects = [] }) {
       <a
         className={styles.floatingWa}
         href={WHATSAPP_URL}
+        data-umami-event="whatsapp-click"
         target="_blank"
         rel="noopener noreferrer"
         aria-label={dict.home.whatsappCta}

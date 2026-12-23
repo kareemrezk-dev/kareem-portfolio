@@ -60,6 +60,25 @@
   object-fit: cover;
 }
 
+.topShade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.38) 0%,
+    rgba(0, 0, 0, 0.14) 10%,
+    rgba(0, 0, 0, 0) 28%
+  );
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+:global(body.light) .topShade {
+  display: none;
+}
+
 .empty {
   align-items: center;
   justify-content: center;

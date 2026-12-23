@@ -37,6 +37,7 @@ export default function ProjectFrame({
           className={`${styles.img} ${imageClassName}`.trim()}
         />
       </div>
+      <div className={styles.topShade} aria-hidden="true" />
     </div>
   )
 }

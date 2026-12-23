@@ -1,4 +1,5 @@
 import '../styles/globals.css'
+import Script from 'next/script'
 import { IBM_Plex_Sans_Arabic } from 'next/font/google'
 import Preloader from '../components/Preloader'
 import { ThemeProvider } from '../context/ThemeContext'
@@ -90,6 +91,12 @@ export default function RootLayout({ children }) {
             {children}
           </ThemeProvider>
         </LanguageProvider>
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="edcf6d32-dfb3-47b2-8d75-3e6cf13d2518"
+          data-domains="kareemrezk.cv,www.kareemrezk.cv"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )

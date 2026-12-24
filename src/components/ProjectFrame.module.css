@@ -53,11 +53,11 @@
   min-height: 0;
   overflow: hidden;
   border-radius: max(2px, calc(var(--frame-radius) - var(--frame-pad) * 0.5));
-  background: var(--home-media-bg, var(--bg));
+  background: transparent;
 }
 
 .img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .topShade {

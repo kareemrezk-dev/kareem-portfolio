@@ -297,11 +297,6 @@ export default function HomePage({ projects = [] }) {
         <section id="hero" className={styles.hero} ref={setSectionRef('hero')}>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <span className={styles.badge}>
-                <span className={styles.badgeDot} aria-hidden="true" />
-                {dict.home.availableForWork}
-              </span>
-
               <h1 className={styles.name}>
                 {firstName}
                 {restName && (

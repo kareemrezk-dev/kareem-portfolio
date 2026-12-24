@@ -444,50 +444,6 @@
   max-width: 640px;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 6px 14px;
-  margin-bottom: 24px;
-  border-radius: 999px;
-  border: 1px solid var(--tag-border);
-  background: var(--tag-bg);
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.badgeDot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-  flex-shrink: 0;
-}
-
-.badgeDot::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 1px solid #4ade80;
-  animation: pulseRing 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.5);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
 .name {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 400;
@@ -1328,7 +1284,6 @@
 :global(html[dir="rtl"]) .links a,
 :global(html[dir="rtl"]) .langBtn,
 :global(html[dir="rtl"]) .navWa,
-:global(html[dir="rtl"]) .badge,
 :global(html[dir="rtl"]) .role,
 :global(html[dir="rtl"]) .btnPrimary,
 :global(html[dir="rtl"]) .btnSecondary,
@@ -1405,9 +1360,6 @@
 @media (prefers-reduced-motion: reduce) {
   .scrollRoot {
     scroll-behavior: auto;
-  }
-  .badgeDot::after {
-    animation: none;
   }
   .portraitFrame,
   .serviceCard,

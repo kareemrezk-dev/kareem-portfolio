@@ -60,7 +60,11 @@ export default function Dashboard() {
 
   async function deleteProject(id, title) {
     if (!confirm(`Delete "${title}"?`)) return
-    await supabase.from('projects').delete().eq('id', id)
+    const { error } = await supabase.from('projects').delete().eq('id', id)
+    if (error) {
+      alert(error.message || t.errorMsg)
+      return
+    }
     setProjects(projects.filter(p => p.id !== id))
   }
 

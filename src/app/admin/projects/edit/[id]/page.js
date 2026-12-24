@@ -11,15 +11,18 @@ export default function EditProject({ params }) {
   const router = useRouter()
   const [project, setProject] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [authenticated, setAuthenticated] = useState(false)
   const { t } = useAdminLang()
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session || session.user?.email !== 'kareem.rezk.ah@gmail.com') {
+      if (session && session.user?.email === 'kareem.rezk.ah@gmail.com') {
+        setAuthenticated(true)
+        fetchProject()
+      } else {
         window.location.href = '/admin'
       }
     })
-    fetchProject()
   }, [])
 
   async function fetchProject() {
@@ -32,6 +35,10 @@ export default function EditProject({ params }) {
     const { error } = await supabase.from('projects').update(payload).eq('id', params.id)
     if (!error) setTimeout(() => router.push('/admin/dashboard'), 1000)
     return { error }
+  }
+
+  if (!authenticated) {
+    return <div className={styles.emptyState}><span className={styles.loader}/></div>
   }
 
   return (
@@ -55,4 +62,3 @@ export default function EditProject({ params }) {
     </div>
   )
 }
-

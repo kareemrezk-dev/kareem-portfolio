@@ -1,5 +1,5 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../../../lib/supabase'
 import ProjectForm from '../ProjectForm'
@@ -10,10 +10,13 @@ import styles from '../../admin.module.css'
 export default function NewProject() {
   const router = useRouter()
   const { t } = useAdminLang()
+  const [authenticated, setAuthenticated] = useState(false)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session || session.user?.email !== 'kareem.rezk.ah@gmail.com') {
+      if (session && session.user?.email === 'kareem.rezk.ah@gmail.com') {
+        setAuthenticated(true)
+      } else {
         window.location.href = '/admin'
       }
     })
@@ -22,6 +25,10 @@ export default function NewProject() {
   async function handleSave(payload) {
     const { error } = await supabase.from('projects').insert([payload])
     return { error }
+  }
+
+  if (!authenticated) {
+    return <div className={styles.emptyState}><span className={styles.loader}/></div>
   }
 
   return (
@@ -39,4 +46,3 @@ export default function NewProject() {
     </div>
   )
 }
-

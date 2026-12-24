@@ -18,6 +18,7 @@ export default function ProjectForm({ initial = {}, onSave }) {
     role_color: initial.role_color || '',
     year: initial.year || new Date().getFullYear().toString(),
     tags: (initial.tags || []).join(', '),
+    skills: (initial.skills || []).join(', '),
     live_url: initial.live_url || '',
     github_url: initial.github_url || '',
     cover_image: initial.cover_image || '',
@@ -83,12 +84,14 @@ export default function ProjectForm({ initial = {}, onSave }) {
     setSuccess('')
 
     const cleanedTags = form.tags.split(',').map(t => t.trim()).filter(Boolean)
+    const cleanedSkills = form.skills.split(',').map(s => s.trim()).filter(Boolean)
     if (!form.title.trim()) { setError('Title is required'); setLoading(false); return; }
     if (cleanedTags.length === 0) { setError('At least one tag is required'); setLoading(false); return; }
 
     const payload = {
       ...form,
       tags: cleanedTags,
+      skills: cleanedSkills,
       order_index: parseInt(form.order_index) || 0,
       updated_at: new Date().toISOString(),
     }
@@ -102,7 +105,7 @@ export default function ProjectForm({ initial = {}, onSave }) {
       if (!initial.id && !initial.slug) {
         setForm({
           title: '', title_ar: '', slug: '', description: '', description_ar: '', results: '', results_ar: '', role: '', role_color: '',
-          year: new Date().getFullYear().toString(), tags: '', live_url: '',
+          year: new Date().getFullYear().toString(), tags: '', skills: '', live_url: '',
           github_url: '', cover_image: '', gallery_images: [],
           featured: false, order_index: 0
         });
@@ -169,6 +172,11 @@ export default function ProjectForm({ initial = {}, onSave }) {
         <div className={`${styles.formField} ${styles.full}`}>
           <label className={styles.formLabel}>{t.tagsLabel} <span className={styles.formHint}>{t.tagsHint}</span></label>
           <input className={styles.formInput} value={form.tags} onChange={e => set('tags', e.target.value)} placeholder="Figma, React, UI/UX"/>
+        </div>
+
+        <div className={`${styles.formField} ${styles.full}`}>
+          <label className={styles.formLabel}>{t.skillsLabel} <span className={styles.formHint}>{t.skillsHint}</span></label>
+          <input className={styles.formInput} value={form.skills} onChange={e => set('skills', e.target.value)} placeholder="Next.js, React, Supabase"/>
         </div>
 
         <div className={styles.formField}>

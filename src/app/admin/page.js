@@ -44,7 +44,6 @@ export default function AdminLogin() {
         setError('Unauthorized account.')
         setLoading(false)
       } else {
-        console.log('Login successful, redirecting...')
         // Wait a moment for the session to be stored, then do a hard redirect
         setTimeout(() => {
           window.location.href = '/admin/dashboard'
@@ -74,7 +73,7 @@ export default function AdminLogin() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="kareem.rezk.go@gmail.com"
+              placeholder="kareem.rezk.ah@gmail.com"
               required
               autoComplete="email"
             />

@@ -7,6 +7,23 @@ import FloatingWhatsApp from '../../components/FloatingWhatsApp'
 
 export const revalidate = 60
 
+const workTitle = 'Work — Kareem Rezk'
+const workDescription =
+  'Selected work by Kareem Rezk, full-stack web developer. Case studies of bilingual websites, stores, and digital products.'
+
+export const metadata = {
+  title: workTitle,
+  description: workDescription,
+  alternates: {
+    canonical: 'https://kareemrezk.cv/work',
+  },
+  openGraph: {
+    title: workTitle,
+    description: workDescription,
+    url: 'https://kareemrezk.cv/work',
+  },
+}
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 

@@ -275,7 +275,7 @@
   --frame-radius: 10px;
   --frame-pad: 7px;
   width: 100%;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 10;
   margin-bottom: 16px;
 }
 
@@ -427,7 +427,6 @@
 @media (max-width: 1200px) {
   .masonryGrid { columns: 2; }
   .featuredCard { grid-template-columns: 1fr; gap: 24px; }
-  .featuredImageContainer { aspect-ratio: 16 / 9; }
   .featuredTitle { font-size: 1.8rem; }
 }
 

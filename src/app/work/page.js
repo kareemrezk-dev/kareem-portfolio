@@ -3,6 +3,7 @@ import styles from './page.module.css'
 import WorkNavbar from '../../components/WorkNavbar'
 import WorkHeader from '../../components/WorkHeader'
 import WorkGrid from '../../components/WorkGrid'
+import FloatingWhatsApp from '../../components/FloatingWhatsApp'
 
 export const revalidate = 60
 
@@ -32,6 +33,8 @@ export default async function WorkPage() {
       <WorkHeader />
 
       <WorkGrid projects={projects} />
+
+      <FloatingWhatsApp />
     </div>
   )
 }

@@ -7,7 +7,7 @@ import ThemeToggle from './ThemeToggle'
 import styles from '../app/work/[slug]/project.module.css'
 
 export default function ProjectNav() {
-  const { lang } = useLanguage()
+  const { lang, toggleLanguage } = useLanguage()
   const dict = dictionaries[lang]
 
   return (
@@ -18,8 +18,18 @@ export default function ProjectNav() {
         </svg>
         {dict.portfolio.backToWork}
       </Link>
-      
-      <ThemeToggle className={styles.themeSlot} />
+
+      <div className={styles.navActions}>
+        <button
+          type="button"
+          className={styles.langBtn}
+          onClick={toggleLanguage}
+          aria-label={dict.portfolio.langToggle}
+        >
+          {dict.portfolio.langToggle}
+        </button>
+        <ThemeToggle className={styles.themeSlot} />
+      </div>
     </nav>
   )
 }

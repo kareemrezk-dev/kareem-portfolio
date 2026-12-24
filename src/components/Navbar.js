@@ -1,25 +1,65 @@
 'use client'
+import { useEffect, useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import { dictionaries } from '../lib/dictionaries'
 import ThemeToggle from './ThemeToggle'
 import styles from './Navbar.module.css'
 
-export default function Navbar({ goTo, current }) {
+const FALLBACK_DESTINATIONS = {
+  0: '/',
+  1: '/work',
+  2: '/#about',
+  3: '/#contact',
+}
+
+export default function Navbar({ goTo, current, destinations = FALLBACK_DESTINATIONS }) {
   const { lang, toggleLanguage } = useLanguage()
   const dict = dictionaries[lang]
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const hrefFor = (index) => destinations[index] || FALLBACK_DESTINATIONS[index] || '/'
+
+  const handleNavClick = (e, index) => {
+    setMenuOpen(false)
+    if (typeof goTo === 'function') {
+      e.preventDefault()
+      goTo(index)
+    }
+  }
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
+  const mobileItems = [
+    { index: 0, label: dict.portfolio.navHome },
+    { index: 1, label: dict.portfolio.navWork },
+    { index: 2, label: dict.portfolio.navAbout },
+    { index: 3, label: dict.portfolio.navContact },
+  ]
 
   return (
     <nav className={`${styles.nav} ${current === 1 ? styles.solidNav : ''}`}>
-      <a className={styles.logo} href="#" onClick={(e) => { e.preventDefault(); goTo(0) }}>
-        <img src="/kr-logo.svg" alt="KR" className={styles.logoImg} />
+      <a
+        className={styles.logo}
+        href={hrefFor(0)}
+        onClick={(e) => handleNavClick(e, 0)}
+        aria-label={dict.nav.name}
+      >
+        <img src="/kr-logo.svg" alt="" className={styles.logoImg} />
       </a>
       <div className={styles.right}>
         <ul className={styles.links}>
           {current > 0 && (
             <li>
               <a
-                href="#"
-                onClick={(e) => { e.preventDefault(); goTo(0) }}
+                href={hrefFor(0)}
+                onClick={(e) => handleNavClick(e, 0)}
                 className={current === 0 ? styles.active : ''}
               >
                 {dict.portfolio.navHome}
@@ -33,8 +73,8 @@ export default function Navbar({ goTo, current }) {
           ].map(({ label, i }) => (
             <li key={i}>
               <a
-                href="#"
-                onClick={(e) => { e.preventDefault(); goTo(i) }}
+                href={hrefFor(i)}
+                onClick={(e) => handleNavClick(e, i)}
                 className={current === i ? styles.active : ''}
               >
                 {label}
@@ -52,13 +92,46 @@ export default function Navbar({ goTo, current }) {
           </li>
           */}
         </ul>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <button className={styles.langBtn} onClick={toggleLanguage} style={{ padding: '6px 12px', background: 'var(--gold)', color: '#000', borderRadius: '4px', border: 'none', fontWeight: 'bold', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px' }}>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.langBtn}
+            onClick={toggleLanguage}
+            aria-label={dict.portfolio.langToggle}
+            style={{ padding: '6px 12px', background: 'var(--gold)', color: '#000', borderRadius: '4px', border: 'none', fontWeight: 'bold', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px' }}
+          >
             {dict.portfolio.langToggle}
           </button>
           <ThemeToggle />
+          <button
+            type="button"
+            className={`${styles.menuBtn} ${menuOpen ? styles.menuOpen : ''}`}
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-controls="work-mobile-menu"
+            aria-label={dict.home.menu}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav id="work-mobile-menu" className={styles.mobileMenu} aria-label={dict.home.menu}>
+          {mobileItems.map((item) => (
+            <a
+              key={item.index}
+              href={hrefFor(item.index)}
+              onClick={(e) => handleNavClick(e, item.index)}
+              className={current === item.index ? styles.activeLink : ''}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </nav>
   )
 }

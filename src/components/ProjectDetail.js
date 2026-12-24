@@ -4,6 +4,7 @@ import Link from 'next/link';
 import ProjectNav from './ProjectNav';
 import ProjectGallery from './ProjectGallery';
 import ProjectFrame from './ProjectFrame';
+import FloatingWhatsApp from './FloatingWhatsApp';
 import { useLanguage } from '../context/LanguageContext';
 import { dictionaries } from '../lib/dictionaries';
 import styles from '../app/work/[slug]/project.module.css';
@@ -39,6 +40,7 @@ export default function ProjectDetail({ project, nextProject }) {
         <div className={styles.contentContainer}>
           <p style={{ color: 'var(--text-muted)' }}>{dict.portfolio.projectNotFound}</p>
         </div>
+        <FloatingWhatsApp />
       </main>
     );
   }
@@ -235,6 +237,8 @@ export default function ProjectDetail({ project, nextProject }) {
           </span>
         </Link>
       )}
+
+      <FloatingWhatsApp />
     </main>
   );
 }

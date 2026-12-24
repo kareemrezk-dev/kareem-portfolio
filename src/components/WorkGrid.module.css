@@ -76,7 +76,7 @@
   color: var(--gold, #c8a86a);
 }
 
-:global(.light) .filterPillActive {
+:global(body.light) .filterPillActive {
   background: rgba(138, 106, 42, 0.12);
 }
 
@@ -326,9 +326,9 @@
 .catWebDesign { background: rgba(0,168,107,0.1);   color: #33e5a5; border: 1px solid rgba(0,168,107,0.2); }
 .catMarketing { background: rgba(45,122,241,0.1);  color: #78a9ff; border: 1px solid rgba(45,122,241,0.2); }
 
-:global(.light) .catBranding  { background: rgba(210,80,20,0.1); color: #c04510; border-color: rgba(210,80,20,0.25); }
-:global(.light) .catWebDesign { background: rgba(0,130,80,0.1); color: #007a4b; border-color: rgba(0,130,80,0.25); }
-:global(.light) .catMarketing { background: rgba(30,90,200,0.1); color: #1c52b8; border-color: rgba(30,90,200,0.25); }
+:global(body.light) .catBranding  { background: rgba(210,80,20,0.1); color: #c04510; border-color: rgba(210,80,20,0.25); }
+:global(body.light) .catWebDesign { background: rgba(0,130,80,0.1); color: #007a4b; border-color: rgba(0,130,80,0.25); }
+:global(body.light) .catMarketing { background: rgba(30,90,200,0.1); color: #1c52b8; border-color: rgba(30,90,200,0.25); }
 
 .projectNum {
   font-family: 'Cormorant Garamond', serif;

@@ -6,6 +6,7 @@
   background: var(--bg);
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
+  padding-bottom: 96px;
 }
 
 /* ── HEADER / NAV ── */
@@ -44,10 +45,52 @@
   border-color: var(--gold);
 }
 
-/* Theme Toggle Slot */
-.themeSlot {
+/* Language + theme controls */
+.navActions {
   margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   pointer-events: auto;
+}
+
+.langBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.76rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.langBtn:hover {
+  color: var(--text);
+  border-color: rgba(200, 168, 106, 0.5);
+}
+
+.langBtn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.themeSlot {
+  pointer-events: auto;
+}
+
+:global(html[dir="rtl"]) .langBtn {
+  letter-spacing: 0;
 }
 
 /* ── TYPOGRAPHY HERO ── */
@@ -431,7 +474,7 @@
   display: block;
   width: 100%;
   border-top: 1px solid var(--border);
-  padding: 72px 5vw 88px;
+  padding: 72px 5vw 112px;
   text-decoration: none;
   color: inherit;
   transition: background 0.35s cubic-bezier(0.25, 1, 0.5, 1);
@@ -485,7 +528,7 @@
 }
 @media (max-width: 640px) {
   .nextProject {
-    padding: 48px 5vw 56px;
+    padding: 48px 5vw 104px;
   }
   .nextProjectInner {
     align-items: center;

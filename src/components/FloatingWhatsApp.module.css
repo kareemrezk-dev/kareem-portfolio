@@ -1,0 +1,49 @@
+.floatingWa {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  inset-inline-end: 18px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #0a0806;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floatingWa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(200, 168, 106, 0.32);
+}
+
+.floatingWa:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+:global(body.light) .floatingWa {
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .floatingWa {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    inset-inline-end: 24px;
+    width: 58px;
+    height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingWa {
+    transition: none;
+  }
+
+  .floatingWa:hover {
+    transform: none;
+  }
+}

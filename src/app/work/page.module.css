@@ -3,9 +3,9 @@
   height: 100vh;
   overflow-y: auto;
   overflow-x: hidden;
-  background-color: #050505; /* Modern Dark UI */
-  color: #f0e8dc;
-  padding: 120px 5% 80px;
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 120px 5% 104px;
   font-family: 'DM Sans', sans-serif;
 }
 
@@ -19,7 +19,7 @@
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--title-color);
   margin: 0;
   overflow-wrap: break-word;
 }

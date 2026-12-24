@@ -2,14 +2,21 @@
 
 import Navbar from './Navbar'
 
+const DESTINATIONS = {
+  0: '/',
+  1: '/work',
+  2: '/#about',
+  3: '/#contact',
+}
+
 /**
  * WorkNavbar — a thin client wrapper used in the /work Server Component page.
- * It renders the shared Navbar and sends navigation back to the home page.
+ * Home, Work, About, and Contact use real destinations, including homepage hashes.
  */
 export default function WorkNavbar() {
-  const goTo = () => {
-    window.location.href = '/'
+  const goTo = (index) => {
+    window.location.href = DESTINATIONS[index] || '/'
   }
 
-  return <Navbar goTo={goTo} current={1} />
+  return <Navbar goTo={goTo} current={1} destinations={DESTINATIONS} />
 }

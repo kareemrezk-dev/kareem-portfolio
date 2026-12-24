@@ -66,7 +66,7 @@ export const dictionaries = {
       s3_desc: "People judge your project by the first post they see. I manage your pages with persuasive content, distinguishing design, and a clear plan — no randomness.",
       s3_result: "Real followers turning into customers",
       s4_title: "Ads That Target Right",
-      s4_desc: "Facebook & Instagram Ads with proper audience research and precise targeting. Every pound spent must return more — that's what I work on.",
+      s4_desc: "Facebook & Instagram Ads with proper audience research and precise targeting. Every pound is tracked, so spend follows what actually converts.",
       s4_result: "Ads with clear, measurable ROI",
       micro: "Not sure what you need? Message me and we'll figure out exactly what your project needs."
     },
@@ -148,7 +148,7 @@ export const dictionaries = {
       p4: "Continuous communication during work",
       p5: "Post-launch support & full commitment",
       btn: "Message on WhatsApp now",
-      micro: "Usually responds within 2 hours · No obligation"
+      micro: "Usually responds within 24 hours · No obligation"
     },
     portfolio: {
       viewWork: "View Work",
@@ -228,7 +228,7 @@ export const dictionaries = {
       whatsapp: "WhatsApp",
       menu: "Menu",
       role: "Full-Stack Developer",
-      value: "I build websites and digital products that turn visitors into clients.",
+      value: "I build bilingual Arabic/English websites and digital products that turn visitors into clients.",
       seeWork: "See my work",
       whatsappCta: "Chat on WhatsApp",
       projectsTitle: "Work that turns visitors into clients.",
@@ -238,8 +238,8 @@ export const dictionaries = {
       backToTop: "Back to top",
       proof1Value: "+250",
       proof1Label: "Leads and conversations from real-estate campaigns",
-      proof2Value: "4",
-      proof2Label: "Web products built and deployed",
+      proof2Value: "3",
+      proof2Label: "Published projects",
       proof3Value: "AR / EN",
       proof3Label: "Bilingual sites with full RTL support",
       caseTitle: "Osoul Mall — lead generation campaign",
@@ -307,14 +307,14 @@ export const dictionaries = {
       s1_title: "موقع يبيع، مش بس شكله حلو",
       s1_desc: "العميل اللي بيدوّر عليك أونلاين لازم يلاقيك ويقتنع من أول ثواني. بصمم وبطوّر مواقع سريعة ومتجاوبة مع كل الشاشات، من صفحة هبوط لمتجر إلكتروني كامل.",
       s1_result: "موقع يحوّل الزائر لعميل بيدفع",
-      s2_title: "تجربة تخلي عميلك يرجعلك",
-      s2_desc: "لو مشروعك محتاج تطبيق أو تجربة استخدام أقوى، بنبنيها صح من الأول بأداء سريع وتصميم سهل يخلي العميل يكمّل ويرجع تاني.",
+      s2_title: "تطبيق ما يسيبوهوش",
+      s2_desc: "تطبيق موبايل سريع وسهل على iOS وAndroid، تجربة مريحة تخلي العميل يرجع لك تاني.",
       s2_result: "حضور دائم قدام عميلك",
       s3_title: "سوشيال ميديا تبني براند",
       s3_desc: "الناس بتحكم على مشروعك من أول بوست تشوفه. محتوى وتصميم وخطة واضحة تبني ثقة وتحوّل المتابع لعميل، من غير عشوائية.",
       s3_result: "متابعين حقيقيين يتحولوا لعملاء",
       s4_title: "إعلانات توصل للعميل الصح",
-      s4_desc: "إعلانات فيسبوك وإنستجرام بدراسة جمهور واستهداف دقيق، ومتابعة بالأرقام عشان كل جنيه يتصرف يرجع بنتيجة.",
+      s4_desc: "إعلانات فيسبوك وإنستجرام بدراسة جمهور واستهداف دقيق. كل جنيه بيتتابع، فالصرف بيروح للي فعلاً بيحوّل.",
       s4_result: "نتائج واضحة وقابلة للقياس",
       micro: "مش عارف تبدأ منين؟ ابعتلي وهنحدد سوا مشروعك محتاج إيه بالظبط."
     },
@@ -387,7 +387,7 @@ export const dictionaries = {
     contact: {
       label: "تواصل",
       title: "خلينا نشتغل على مشروعك.",
-      desc: "ابعتلي تفاصيل مشروعك وهرد عليك برأي صريح وخطة واضحة، من غير أي التزام.",
+      desc: "ابعتلي تفاصيل مشروعك وهرد عليك خلال 24 ساعة برأي صريح وخطة واضحة، من غير أي التزام.",
       rightTitle: "قبل ما تبعت، اعرف إنك هتاخد:",
       rightSub: "استشارة أولى مجانية",
       p1: "رأي صريح في وضعك الحالي أونلاين",
@@ -396,7 +396,7 @@ export const dictionaries = {
       p4: "متابعة وتواصل طول فترة الشغل",
       p5: "دعم بعد الإطلاق والتزام كامل بالمتابعة",
       btn: "ابعتلي واتساب",
-      micro: "الرد عادة خلال يوم عمل"
+      micro: "هرد عليك خلال 24 ساعة"
     },
     portfolio: {
       viewWork: "شوف الشغل",
@@ -486,11 +486,11 @@ export const dictionaries = {
       backToTop: "ارجع لفوق",
       proof1Value: "+250",
       proof1Label: "عميل محتمل ومحادثة من حملات عقارية",
-      proof2Value: "4",
-      proof2Label: "منتجات ويب مبنية ومنشورة",
+      proof2Value: "3",
+      proof2Label: "مشاريع منشورة",
       proof3Value: "AR / EN",
       proof3Label: "مواقع ثنائية اللغة بدعم RTL كامل",
-      caseTitle: "Osoul Mall — حملة توليد عملاء محتملين",
+      caseTitle: "أصول مول — حملة توليد عملاء محتملين",
       caseBody: "حملة توليد عملاء محتملين بإعلانات Meta و ManyChat لوحدات تجارية وإدارية وطبية في العاشر من رمضان، باستهداف القاهرة والشرقية والعاصمة الإدارية الجديدة \u2066(25+)\u2069. النتيجة: أكتر من 250 عميل محتمل ومحادثة.",
       caseCta: "عايز نتيجة زي دي؟ كلمني واتساب"
     }

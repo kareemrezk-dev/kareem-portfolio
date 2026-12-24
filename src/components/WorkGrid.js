@@ -57,7 +57,7 @@ function RevealCard({ children, delay = 0, scrollRoot }) {
 }
 
 
-function FeaturedCard({ project, scrollRoot, compact = false }) {
+function FeaturedCard({ project, scrollRoot }) {
   const { lang } = useLanguage()
   const dict = dictionaries[lang]
   const title = lang === 'ar' && project.title_ar?.trim() ? project.title_ar : project.title
@@ -65,7 +65,7 @@ function FeaturedCard({ project, scrollRoot, compact = false }) {
 
   return (
     <RevealCard delay={0} scrollRoot={scrollRoot}>
-      <Link href={`/work/${project.slug}`} className={styles.featuredCard} style={{ gridTemplateColumns: compact ? '5fr 4fr' : undefined }}>
+      <Link href={`/work/${project.slug}`} className={styles.featuredCard}>
         <ProjectFrame
           src={project.cover_image}
           alt={title}
@@ -133,9 +133,8 @@ function ProjectCard({ project, index, scrollRoot }) {
 
 /**
  * WorkGrid — project grid used on the /work page.
- * compact=true → hides search, uses compact featured layout, 3-col grid
  */
-export default function WorkGrid({ projects = [], scrollRoot, compact = false }) {
+export default function WorkGrid({ projects = [], scrollRoot }) {
   const tagSet = new Set()
   projects.forEach(p => {
     if (p.tags && Array.isArray(p.tags)) {
@@ -173,12 +172,11 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
   // falling back to the first project when none is marked.
   const featured = filtered.find((p) => p.featured) || filtered[0]
   const rest = filtered.filter((p) => p !== featured)
-  const ordered = featured ? [featured, ...rest] : []
 
   return (
     <>
-      {/* Stats Bar — hidden in compact mode and when there are no projects */}
-      {!compact && projects.length > 0 && (
+      {/* Stats Bar — hidden when there are no projects */}
+      {projects.length > 0 && (
         <div className={styles.statsBar}>
           <span className={styles.statItem}><strong>{projects.length}</strong> {dict.portfolio.projectsCount}</span>
           {Object.entries(counts).map(([cat, count]) => (
@@ -189,7 +187,7 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
 
       {/* Filter Strip */}
       {projects.length > 0 && (
-        <div className={`${styles.filterStrip} ${compact ? styles.filterStripCompact : ''}`}>
+        <div className={styles.filterStrip}>
           <div className={styles.filterPills}>
             {CATEGORIES.map((cat) => (
               <button
@@ -204,21 +202,18 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
               </button>
             ))}
           </div>
-          {/* Search hidden in compact mode */}
-          {!compact && (
-            <div className={styles.searchWrap}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.45 }}>
-                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-              </svg>
-              <input
-                type="text"
-                placeholder={dict.portfolio.searchPlaceholder}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className={styles.searchInput}
-              />
-            </div>
-          )}
+          <div className={styles.searchWrap}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.45 }}>
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+            </svg>
+            <input
+              type="text"
+              placeholder={dict.portfolio.searchPlaceholder}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className={styles.searchInput}
+            />
+          </div>
         </div>
       )}
 
@@ -227,19 +222,10 @@ export default function WorkGrid({ projects = [], scrollRoot, compact = false })
         <div className={styles.emptyState}>{dict.portfolio.noProjects}</div>
       ) : filtered.length === 0 ? (
         <div className={styles.emptyState}>{dict.portfolio.noResults}</div>
-      ) : compact ? (
-        /* Compact: flat 3-column grid, no featured layout */
-        <div className={styles.regularGrid3}>
-          {ordered.map((project, i) => (
-            <ProjectCard key={project.id || project.slug || i} project={project} index={i} scrollRoot={scrollRoot} />
-          ))}
-        </div>
       ) : (
         <div className={styles.gridContainer}>
           {featured && (
-            <div className={compact ? styles.featuredCompactWrap : ''}>
-              <FeaturedCard project={featured} scrollRoot={scrollRoot} compact={compact} />
-            </div>
+            <FeaturedCard project={featured} scrollRoot={scrollRoot} />
           )}
           {rest.length > 0 && (
             <div className={styles.masonryGrid}>

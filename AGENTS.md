@@ -4,16 +4,16 @@ Context for any AI coding tool (OpenCode, Antigravity, Codex, Muse) working in t
 
 ## What this project is
 
-Kareem Rezk's personal portfolio: a bilingual (Arabic/English) site with full RTL support, a horizontal slider homepage (Hero → Work → About → Contact), a `/work` projects page, project detail pages, and a secured admin panel for managing projects and images. Deployed on Vercel from `main` (pushes to `main` auto-deploy).
+Kareem Rezk's personal portfolio: a bilingual (Arabic/English) site with full RTL support, a vertical-scroll homepage (Hero, Projects, Services, case study, About, Contact), a `/work` projects page, project detail pages, and a secured admin panel for managing projects and images. Deployed on Vercel from `main` (pushes to `main` auto-deploy).
 
-Live site: https://kareem-portfolio-lilac.vercel.app
+Live site: https://kareemrezk.cv (Vercel alias: https://kareem-portfolio-lilac.vercel.app)
 
 ## Stack
 
 - Next.js 15.5.31 (App Router), React 18, plain JavaScript (no TypeScript, no Tailwind)
 - CSS Modules + `globals.css`
 - Supabase (`@supabase/supabase-js` v2): Postgres + Row Level Security + Storage bucket `projects`, Auth for the admin
-- ESLint 9 with `eslint-config-next` 15.5.31
+- ESLint 9 and `eslint-config-next` 15.5.31 are listed in `package.json`, but there is no ESLint config file and no lint script
 - `postcss` is pinned via `overrides` in `package.json` (8.5.23) — keep that override; it closes a vulnerability Next 15 still ships
 
 ## Commands
@@ -30,9 +30,9 @@ There is no test suite and no lint script. Verify changes with `npm run build` p
 
 ## Structure
 
-- `src/app/` — routes: homepage slider, `work/` (list + `[slug]` detail), `admin/` (login + dashboard), `sitemap.js`
-- `src/components/` — shared components (slider sections, WorkGrid, Preloader, Navbar, Hud, gallery/lightbox)
-- `src/context/` — `LanguageContext` (switches `dir` between `rtl`/`ltr`)
+- `src/app/` — routes: vertical-scroll homepage, `work/` (list + `[slug]` detail), `admin/` (login + dashboard), `sitemap.js`
+- `src/components/` — HomePage, SelectedProjects, WorkGrid, WorkHeader, WorkNavbar, Preloader, Navbar, ThemeToggle, ProjectDetail, ProjectGallery, ProjectFrame, ProjectNav
+- `src/context/` — `LanguageContext` (switches `dir` between `rtl`/`ltr`) and `ThemeContext`
 - `src/lib/` — Supabase client and dictionaries
 - `src/styles/` — global styles
 - `src/middleware.js` — currently a pass-through; admin protection lives in Supabase RLS, not here
@@ -46,7 +46,7 @@ Two public env vars, set locally in `.env.local` and in Vercel:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-Never read, print, or commit `.env` files. The build currently fails if these are missing (sitemap/admin) — a guard for that is a known open item, not a reason to hardcode values.
+Never read, print, or commit `.env` files. Public pages and the sitemap tolerate missing values; admin still needs them. Do not hardcode values.
 
 ## Database rules (Supabase)
 
@@ -56,9 +56,9 @@ Never read, print, or commit `.env` files. The build currently fails if these ar
 
 ## Things that break easily — read before touching
 
-- **RTL slider:** `dir="rtl"` reverses the flex order of `.slidesWrap`, which used to hide every slide in Arabic mode. The fix is one rule in `src/app/page.module.css`: `:global(html[dir="rtl"]) .slidesWrap { flex-direction: row-reverse; }`. Do not remove it, do not flip the `translateX` sign, and test both languages after any slider/CSS change.
-- **Image domains:** `next.config.js` restricts `next/image` to the Supabase hostname (from `NEXT_PUBLIC_SUPABASE_URL`, `*.supabase.co` fallback). Do not reopen it to `**`. The `/pricing` rewrite to `public/pricing.html` must stay.
-- **Work query columns:** `/work` must select `title_ar`, `description_ar`, and `skills` along with the English fields, or Arabic visitors see English titles and no skills.
+- **RTL:** `LanguageContext` and the root layout switch `html` `dir` between `rtl` and `ltr`. Test both languages after any homepage, `/work`, or CSS change, including a reload while Arabic is active.
+- **Image domains:** `next.config.js` restricts `next/image` to the Supabase hostname (from `NEXT_PUBLIC_SUPABASE_URL`, `*.supabase.co` fallback). Do not reopen it to `**`. `/pricing` and `/pricing.html` redirect to `/` in `next.config.js`; `public/pricing.html` is kept for later reuse and is not served.
+- **Work query columns:** `/work` must select `title_ar`, `description_ar`, `skills`, and `featured` along with the English fields, or Arabic visitors see English titles and no skills, and the featured project will not be marked.
 - **Preloader:** hooks must run before any conditional return (Rules of Hooks). Keep the current structure.
 - **Dependency upgrades:** never `npm audit fix --force`. Patch updates first, re-measure, major upgrades on their own branch with a clean build + fresh audit before merging. Restart the dev server after dependency changes.
 
@@ -73,15 +73,12 @@ Never read, print, or commit `.env` files. The build currently fails if these ar
 ## Testing checklist (manual, before commit)
 
 - `npm run build` passes.
-- Homepage in English: all four slides reachable (wheel/keyboard/buttons), content visible.
+- Homepage in English: vertical scroll through Hero, Projects, Services, case study, About, and Contact; content visible.
 - Homepage in Arabic: same, with RTL layout and images visible; reload while in Arabic.
-- `/work` and a project detail page load; images from Supabase show.
+- `/work` and a project detail page load; images from Supabase show; `/work` scrolls to all project cards.
 - `/admin` login works; adding/editing a project still works after backend changes.
-- `/pricing` still loads.
+- `/pricing` redirects home.
 
 ## Known open items
 
-- Portfolio database is empty — projects still need to be added via admin before showing the site to anyone.
-- Small UI/wording polish pending (some headings still English in Arabic mode, e.g. SELECTED WORK and the `/work` title/search/filter).
-- Guard for missing Supabase env vars in `src/lib/supabase.js` / `src/app/sitemap.js` not yet implemented.
-- `/work` page scroll: `overflow: hidden` on `html, body` may make rows below the first screen unreachable — unverified, check before "fixing".
+- The site shows published projects (Osoul Mall, Wezza, Ahmed Dawod) managed via `/admin`.

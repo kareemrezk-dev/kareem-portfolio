@@ -23,7 +23,7 @@ function parseResults(text) {
     .filter(Boolean);
 }
 
-export default function ProjectDetail({ project }) {
+export default function ProjectDetail({ project, nextProject }) {
   const { lang } = useLanguage();
   const dict = dictionaries[lang];
 
@@ -47,6 +47,10 @@ export default function ProjectDetail({ project }) {
   const description = lang === 'ar' && project.description_ar?.trim() ? project.description_ar : project.description;
   const resultsText = lang === 'ar' && project.results_ar?.trim() ? project.results_ar : project.results;
   const results = parseResults(resultsText);
+  const nextTitle =
+    nextProject && lang === 'ar' && nextProject.title_ar?.trim()
+      ? nextProject.title_ar
+      : nextProject?.title;
 
   return (
     <main className={styles.main}>
@@ -84,7 +88,7 @@ export default function ProjectDetail({ project }) {
       )}
 
       {/* TWO-COLUMN SPLIT LAYOUT */}
-      <div className={`${styles.contentContainer}${results.length > 0 ? ` ${styles.contentAfterResults}` : ''}`}>
+      <div className={`${styles.contentContainer}${results.length > 0 ? ` ${styles.contentAfterResults}` : ''}${nextProject?.slug ? ` ${styles.contentBeforeNext}` : ''}`}>
         {/* STICKY SIDEBAR FOR METADATA */}
         <aside className={styles.sidebar}>
           {project.role && (
@@ -202,6 +206,35 @@ export default function ProjectDetail({ project }) {
           />
         </div>
       </div>
+
+      {nextProject?.slug && (
+        <Link
+          href={`/work/${nextProject.slug}`}
+          className={styles.nextProject}
+          aria-label={`${dict.portfolio.nextProject}: ${nextTitle}`}
+        >
+          <span className={styles.nextProjectInner}>
+            <span className={styles.nextProjectCopy}>
+              <span className={styles.nextProjectLabel}>{dict.portfolio.nextProject}</span>
+              <span className={styles.nextProjectTitle}>{nextTitle}</span>
+            </span>
+            <svg
+              className={styles.nextProjectArrow}
+              viewBox="0 0 24 24"
+              width="28"
+              height="28"
+              stroke="currentColor"
+              fill="none"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </span>
+        </Link>
+      )}
     </main>
   );
 }

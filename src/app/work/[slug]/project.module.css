@@ -140,6 +140,9 @@
 .contentAfterResults {
   padding-top: 72px;
 }
+.contentBeforeNext {
+  padding-bottom: 80px;
+}
 @media (max-width: 900px) {
   .contentContainer {
     grid-template-columns: 1fr;
@@ -182,6 +185,9 @@
   }
   .contentAfterResults {
     padding-top: 36px;
+  }
+  .contentBeforeNext {
+    padding-bottom: 40px;
   }
   .desc {
     font-size: 16px;
@@ -420,6 +426,81 @@
   text-transform: uppercase;
 }
 
+/* ── NEXT PROJECT ── */
+.nextProject {
+  display: block;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  padding: 72px 5vw 88px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.nextProject:hover {
+  background: var(--card-hover);
+}
+.nextProjectInner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.nextProjectCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.nextProjectLabel {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.7;
+  font-weight: 400;
+}
+.nextProjectTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--title-color);
+  letter-spacing: -0.01em;
+  transition: color 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.nextProject:hover .nextProjectTitle {
+  color: var(--gold);
+}
+.nextProjectArrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), color 0.3s;
+}
+.nextProject:hover .nextProjectArrow {
+  color: var(--gold);
+  transform: translateX(8px);
+}
+@media (max-width: 640px) {
+  .nextProject {
+    padding: 48px 5vw 56px;
+  }
+  .nextProjectInner {
+    align-items: center;
+    gap: 20px;
+  }
+  .nextProjectTitle {
+    font-size: clamp(28px, 9vw, 40px);
+  }
+  .nextProjectArrow {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 0;
+  }
+}
+
 /* ── RTL SUPPORT ── */
 :global(html[dir="rtl"]) .backArrow {
   transform: scaleX(-1);
@@ -434,9 +515,20 @@
 :global(html[dir="rtl"]) .backBtn,
 :global(html[dir="rtl"]) .tag,
 :global(html[dir="rtl"]) .link,
-:global(html[dir="rtl"]) .placeholder {
+:global(html[dir="rtl"]) .placeholder,
+:global(html[dir="rtl"]) .nextProjectLabel {
   letter-spacing: 0;
   text-transform: none;
+}
+:global(html[dir="rtl"]) .nextProjectTitle {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+:global(html[dir="rtl"]) .nextProjectArrow {
+  transform: scaleX(-1);
+}
+:global(html[dir="rtl"]) .nextProject:hover .nextProjectArrow {
+  transform: scaleX(-1) translateX(8px);
 }
 :global(html[dir="rtl"]) .resultsValue {
   letter-spacing: 0;

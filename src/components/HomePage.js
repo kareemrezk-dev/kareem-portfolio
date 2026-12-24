@@ -440,7 +440,7 @@ export default function HomePage({ projects = [] }) {
               <div>
                 <h3 className={styles.groupLabel}>{dict.portfolio.aboutSkills}</h3>
                 <div className={styles.tags}>
-                  {[...SKILLS, dict.portfolio.aiSkill].map((skill) => (
+                  {SKILLS.map((skill) => (
                     <span key={skill} className={styles.tag}>{skill}</span>
                   ))}
                 </div>

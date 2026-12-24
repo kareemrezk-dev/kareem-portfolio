@@ -1,5 +1,8 @@
 .container {
   min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
   background-color: #050505; /* Modern Dark UI */
   color: #f0e8dc;
   padding: 120px 5% 80px;

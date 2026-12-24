@@ -5,7 +5,7 @@
   overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   padding-bottom: 96px;
 }
 
@@ -102,7 +102,7 @@
 }
 
 .title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-cormorant), serif;
   font-size: clamp(40px, 5vw, 76px);
   font-weight: 300;
   line-height: 1.1;
@@ -156,7 +156,7 @@
   text-align: start;
 }
 .resultsValue {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-cormorant), serif;
   font-size: clamp(28px, 3.2vw, 40px);
   font-weight: 300;
   line-height: 1.15;
@@ -267,7 +267,7 @@
   opacity: 0.7;
 }
 .sidebarValue {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-cormorant), serif;
   font-size: 24px;
   color: var(--text);
   line-height: 1.3;
@@ -505,7 +505,7 @@
   font-weight: 400;
 }
 .nextProjectTitle {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-cormorant), serif;
   font-size: clamp(32px, 4.5vw, 64px);
   font-weight: 300;
   line-height: 1.15;

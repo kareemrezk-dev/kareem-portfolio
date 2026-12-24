@@ -1,6 +1,6 @@
 import '../styles/globals.css'
 import Script from 'next/script'
-import { IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { Cormorant_Garamond, DM_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import Preloader from '../components/Preloader'
 import { ThemeProvider } from '../context/ThemeContext'
 import { LanguageProvider } from '../context/LanguageContext'
@@ -12,10 +12,53 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   display: 'swap',
 })
 
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+})
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+})
+
 const siteUrl = 'https://kareemrezk.cv'
 const siteTitle = 'Kareem Rezk — Full-Stack Developer'
 const siteDescription =
   'Kareem Rezk builds fast bilingual (Arabic/English) websites and online stores with Next.js, React, TypeScript and Supabase — designed to turn visitors into enquiries and orders.'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Kareem Rezk',
+      jobTitle: 'Full-Stack Web Developer',
+      url: siteUrl,
+      email: 'kareem.rezk.we@gmail.com',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Cairo',
+        addressCountry: 'EG',
+      },
+      sameAs: [
+        'https://github.com/kareemrezk-dev',
+        'https://www.instagram.com/kareem.rezk.72',
+      ],
+      knowsAbout: ['Next.js', 'React', 'Supabase', 'Meta Ads'],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Kareem Rezk',
+      url: siteUrl,
+    },
+  ],
+}
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -56,8 +99,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={ibmPlexArabic.variable} suppressHydrationWarning>
+    <html lang="en" className={`${ibmPlexArabic.variable} ${dmSans.variable} ${cormorant.variable}`} suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

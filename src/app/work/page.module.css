@@ -6,7 +6,7 @@
   background-color: var(--bg);
   color: var(--text);
   padding: 120px 5% 104px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
 }
 
 .header {

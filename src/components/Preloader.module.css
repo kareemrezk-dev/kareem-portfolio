@@ -44,7 +44,7 @@
 .bottomText {
   position: absolute;
   bottom: 80px; /* Positions it nicely at the bottom */
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 13px;
   letter-spacing: 0.3em;
   text-transform: uppercase;

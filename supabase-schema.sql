@@ -20,6 +20,8 @@ create table if not exists projects (
   slug text not null unique,
   description text,
   description_ar text,
+  results text,
+  results_ar text,
   tags text[] default '{}',
   skills text[] default '{}',
   role text,
@@ -40,6 +42,8 @@ alter table projects add column if not exists title_ar text;
 alter table projects add column if not exists slug text;
 alter table projects add column if not exists description text;
 alter table projects add column if not exists description_ar text;
+alter table projects add column if not exists results text;
+alter table projects add column if not exists results_ar text;
 alter table projects add column if not exists tags text[] default '{}';
 alter table projects add column if not exists skills text[] default '{}';
 alter table projects add column if not exists role text;

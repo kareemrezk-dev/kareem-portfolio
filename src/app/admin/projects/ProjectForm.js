@@ -12,6 +12,8 @@ export default function ProjectForm({ initial = {}, onSave }) {
     slug: initial.slug || '',
     description: initial.description || '',
     description_ar: initial.description_ar || '',
+    results: initial.results || '',
+    results_ar: initial.results_ar || '',
     role: initial.role || '',
     role_color: initial.role_color || '',
     year: initial.year || new Date().getFullYear().toString(),
@@ -99,7 +101,7 @@ export default function ProjectForm({ initial = {}, onSave }) {
       // Reset form if it is a new project insertion (determined by initial slug existence)
       if (!initial.id && !initial.slug) {
         setForm({
-          title: '', title_ar: '', slug: '', description: '', description_ar: '', role: '', role_color: '',
+          title: '', title_ar: '', slug: '', description: '', description_ar: '', results: '', results_ar: '', role: '', role_color: '',
           year: new Date().getFullYear().toString(), tags: '', live_url: '',
           github_url: '', cover_image: '', gallery_images: [],
           featured: false, order_index: 0
@@ -137,6 +139,15 @@ export default function ProjectForm({ initial = {}, onSave }) {
         <div className={`${styles.formField} ${styles.full}`}>
           <label className={styles.formLabel}>Description (Arabic)</label>
           <textarea className={styles.formTextarea} value={form.description_ar} onChange={e => set('description_ar', e.target.value)} placeholder="وصف المشروع" dir="rtl" />
+        </div>
+
+        <div className={`${styles.formField} ${styles.full}`}>
+          <label className={styles.formLabel}>{t.resultsLabel} <span className={styles.formHint}>{t.resultsHint}</span></label>
+          <textarea className={styles.formTextarea} value={form.results} onChange={e => set('results', e.target.value)} placeholder={t.resultsPlaceholder}/>
+        </div>
+        <div className={`${styles.formField} ${styles.full}`}>
+          <label className={styles.formLabel}>{t.resultsArLabel} <span className={styles.formHint}>{t.resultsHint}</span></label>
+          <textarea className={styles.formTextarea} value={form.results_ar} onChange={e => set('results_ar', e.target.value)} placeholder={t.resultsArPlaceholder} dir="rtl" />
         </div>
 
         <div className={styles.formField}>

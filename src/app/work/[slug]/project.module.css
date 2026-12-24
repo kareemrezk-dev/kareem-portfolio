@@ -85,6 +85,47 @@
   height: 100%;
 }
 
+/* ── RESULTS STRIP ── */
+.resultsStrip {
+  width: 90vw;
+  max-width: 1000px;
+  margin: 48px auto 0;
+}
+.resultsHeading {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.7;
+  font-weight: 400;
+  margin: 0 0 28px;
+  text-align: start;
+}
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+}
+.resultsItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: start;
+}
+.resultsValue {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--title-color);
+}
+.resultsLabel {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
 /* ── CONTENT AREA ── */
 .contentContainer {
   max-width: 1400px;
@@ -96,11 +137,21 @@
   gap: 100px;
   align-items: start;
 }
+.contentAfterResults {
+  padding-top: 72px;
+}
 @media (max-width: 900px) {
   .contentContainer {
     grid-template-columns: 1fr;
     gap: 60px;
     padding-top: 60px;
+  }
+  .contentAfterResults {
+    padding-top: 48px;
+  }
+  .resultsGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 @media (max-width: 640px) {
@@ -118,10 +169,19 @@
     --frame-pad: 7px;
     aspect-ratio: 4 / 3;
   }
+  .resultsStrip {
+    margin-top: 32px;
+  }
+  .resultsHeading {
+    margin-bottom: 20px;
+  }
   .contentContainer {
     gap: 40px;
     padding-bottom: 60px;
     padding-top: 40px;
+  }
+  .contentAfterResults {
+    padding-top: 36px;
   }
   .desc {
     font-size: 16px;
@@ -370,12 +430,17 @@
   padding-bottom: 0.08em;
 }
 :global(html[dir="rtl"]) .sidebarLabel,
+:global(html[dir="rtl"]) .resultsHeading,
 :global(html[dir="rtl"]) .backBtn,
 :global(html[dir="rtl"]) .tag,
 :global(html[dir="rtl"]) .link,
 :global(html[dir="rtl"]) .placeholder {
   letter-spacing: 0;
   text-transform: none;
+}
+:global(html[dir="rtl"]) .resultsValue {
+  letter-spacing: 0;
+  line-height: 1.3;
 }
 :global(html[dir="rtl"]) .link svg {
   transform: scaleX(-1);

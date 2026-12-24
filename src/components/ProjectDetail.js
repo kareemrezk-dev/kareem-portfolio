@@ -8,6 +8,21 @@ import { useLanguage } from '../context/LanguageContext';
 import { dictionaries } from '../lib/dictionaries';
 import styles from '../app/work/[slug]/project.module.css';
 
+function parseResults(text) {
+  if (!text || typeof text !== 'string') return [];
+  return text
+    .split('\n')
+    .map((line) => {
+      const idx = line.indexOf('::');
+      if (idx === -1) return null;
+      const value = line.slice(0, idx).trim();
+      const label = line.slice(idx + 2).trim();
+      if (!value || !label) return null;
+      return { value, label };
+    })
+    .filter(Boolean);
+}
+
 export default function ProjectDetail({ project }) {
   const { lang } = useLanguage();
   const dict = dictionaries[lang];
@@ -30,6 +45,8 @@ export default function ProjectDetail({ project }) {
 
   const title = lang === 'ar' && project.title_ar?.trim() ? project.title_ar : project.title;
   const description = lang === 'ar' && project.description_ar?.trim() ? project.description_ar : project.description;
+  const resultsText = lang === 'ar' && project.results_ar?.trim() ? project.results_ar : project.results;
+  const results = parseResults(resultsText);
 
   return (
     <main className={styles.main}>
@@ -52,8 +69,22 @@ export default function ProjectDetail({ project }) {
         />
       )}
 
+      {results.length > 0 && (
+        <section className={styles.resultsStrip} aria-label={dict.portfolio.projectResults}>
+          <h2 className={styles.resultsHeading}>{dict.portfolio.projectResults}</h2>
+          <div className={styles.resultsGrid}>
+            {results.map((item, i) => (
+              <div key={`${item.value}-${i}`} className={styles.resultsItem}>
+                <span className={styles.resultsValue}>{item.value}</span>
+                <span className={styles.resultsLabel}>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* TWO-COLUMN SPLIT LAYOUT */}
-      <div className={styles.contentContainer}>
+      <div className={`${styles.contentContainer}${results.length > 0 ? ` ${styles.contentAfterResults}` : ''}`}>
         {/* STICKY SIDEBAR FOR METADATA */}
         <aside className={styles.sidebar}>
           {project.role && (

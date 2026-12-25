@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { use, useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../../../../lib/supabase'
 import ProjectForm from '../../ProjectForm'
@@ -8,6 +8,7 @@ import { useAdminLang } from '../../../hooks/useAdminLang'
 import styles from '../../../admin.module.css'
 
 export default function EditProject({ params }) {
+  const { id } = use(params)
   const router = useRouter()
   const [project, setProject] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -23,16 +24,16 @@ export default function EditProject({ params }) {
         window.location.href = '/admin'
       }
     })
-  }, [])
+  }, [id])
 
   async function fetchProject() {
-    const { data } = await supabase.from('projects').select('*').eq('id', params.id).single()
+    const { data } = await supabase.from('projects').select('*').eq('id', id).single()
     setProject(data)
     setLoading(false)
   }
 
   async function handleSave(payload) {
-    const { error } = await supabase.from('projects').update(payload).eq('id', params.id)
+    const { error } = await supabase.from('projects').update(payload).eq('id', id)
     if (!error) setTimeout(() => router.push('/admin/dashboard'), 1000)
     return { error }
   }

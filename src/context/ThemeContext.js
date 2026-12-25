@@ -6,6 +6,7 @@ const ThemeContext = createContext()
 
 function applyThemeClass(theme) {
   document.body.classList.toggle('light', theme === 'light')
+  document.documentElement.setAttribute('data-theme', theme)
   localStorage.setItem('theme', theme)
 }
 

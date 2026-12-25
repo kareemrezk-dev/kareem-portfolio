@@ -31,7 +31,7 @@ export default function ProjectDetail({ project, nextProject }) {
   if (!project) {
     return (
       <main className={styles.main}>
-        <Link href="/#projects" className={styles.backBtn}>
+        <Link href="/work" className={styles.backBtn}>
           <svg className={styles.backArrow} viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>

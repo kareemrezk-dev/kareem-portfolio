@@ -175,16 +175,6 @@ export default function WorkGrid({ projects = [], scrollRoot }) {
 
   return (
     <>
-      {/* Stats Bar — hidden when there are no projects */}
-      {projects.length > 0 && (
-        <div className={styles.statsBar}>
-          <span className={styles.statItem}><strong>{projects.length}</strong> {dict.portfolio.projectsCount}</span>
-          {Object.entries(counts).map(([cat, count]) => (
-            <span key={cat} className={styles.statItem}><strong>{count}</strong> {cat}</span>
-          ))}
-        </div>
-      )}
-
       {/* Filter Strip */}
       {projects.length > 0 && (
         <div className={styles.filterStrip}>

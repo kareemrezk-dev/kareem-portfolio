@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useTheme } from '../context/ThemeContext'
 import { useLanguage } from '../context/LanguageContext'
 import { dictionaries } from '../lib/dictionaries'
@@ -410,6 +411,9 @@ export default function HomePage({ projects = [] }) {
                   <WhatsAppIcon />
                   {dict.home.caseCta}
                 </a>
+                <Link className={styles.btnSecondary} href="/work/osoul-mall">
+                  {dict.portfolio.viewCaseStudy}
+                </Link>
               </div>
             </article>
           </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import ProjectFrame from './ProjectFrame'
 import { useLanguage } from '../context/LanguageContext'
@@ -12,12 +12,27 @@ export default function ProjectGallery({ images, title, coverImage }) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const { lang } = useLanguage()
   const dict = dictionaries[lang]
+  const imageCount = images?.length || 0
+
+  const closeLightbox = useCallback(() => setIsOpen(false), [])
+
+  const nextImage = useCallback((e) => {
+    if (e) e.stopPropagation()
+    if (imageCount < 2) return
+    setCurrentIndex((i) => (i + 1) % imageCount)
+  }, [imageCount])
+
+  const prevImage = useCallback((e) => {
+    if (e) e.stopPropagation()
+    if (imageCount < 2) return
+    setCurrentIndex((i) => (i - 1 + imageCount) % imageCount)
+  }, [imageCount])
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setIsOpen(false)
-      if (e.key === 'ArrowRight' && images?.length > 1) nextImage()
-      if (e.key === 'ArrowLeft' && images?.length > 1) prevImage()
+      if (e.key === 'Escape') closeLightbox()
+      if (e.key === 'ArrowRight' && imageCount > 1) nextImage()
+      if (e.key === 'ArrowLeft' && imageCount > 1) prevImage()
     }
     if (isOpen) {
       window.addEventListener('keydown', handleKeyDown)
@@ -27,7 +42,7 @@ export default function ProjectGallery({ images, title, coverImage }) {
       window.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = 'unset'
     }
-  }, [isOpen, images])
+  }, [isOpen, imageCount, nextImage, prevImage, closeLightbox])
 
   if ((!images || images.length === 0) && !coverImage) {
     return <div className={styles.placeholder}>{dict.portfolio.imagesComingSoon}</div>
@@ -38,18 +53,6 @@ export default function ProjectGallery({ images, title, coverImage }) {
   const openLightbox = (index) => {
     setCurrentIndex(index)
     setIsOpen(true)
-  }
-
-  const closeLightbox = () => setIsOpen(false)
-  
-  const nextImage = (e) => { 
-    if(e) e.stopPropagation(); 
-    setCurrentIndex((i) => (i + 1) % images.length) 
-  }
-  
-  const prevImage = (e) => { 
-    if(e) e.stopPropagation(); 
-    setCurrentIndex((i) => (i - 1 + images.length) % images.length) 
   }
 
   return (
@@ -69,7 +72,13 @@ export default function ProjectGallery({ images, title, coverImage }) {
       </div>
 
       {isOpen && (
-        <div className={styles.lightbox} onClick={closeLightbox}>
+        <div
+          className={styles.lightbox}
+          onClick={closeLightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+        >
           <button className={styles.lightboxClose} aria-label={dict.portfolio.close}>×</button>
           
           {images.length > 1 && (

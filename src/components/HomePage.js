@@ -12,6 +12,7 @@ import styles from './HomePage.module.css'
 
 const WHATSAPP_URL = 'https://wa.me/201009471451'
 const EMAIL = 'kareem.rezk.we@gmail.com'
+const CV_HREF = '/Kareem-Rezk-CV.pdf'
 const SECTION_IDS = ['hero', 'projects', 'services', 'about', 'contact']
 
 const SKILLS = [
@@ -46,6 +47,7 @@ const SOCIALS = [
   {
     title: 'LinkedIn',
     href: 'https://www.linkedin.com/in/kareem-rezk-8866a83b8/',
+    umamiEvent: 'linkedin-click',
     icon: <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>,
   },
   {
@@ -327,6 +329,14 @@ export default function HomePage({ projects = [] }) {
                   <WhatsAppIcon />
                   {dict.home.whatsappCta}
                 </a>
+                <a
+                  className={styles.btnSecondary}
+                  href={CV_HREF}
+                  download="Kareem-Rezk-CV.pdf"
+                  data-umami-event="cv-download"
+                >
+                  {dict.home.downloadCv}
+                </a>
               </div>
 
               <span className={styles.heroMeta}>{dict.portfolio.location}</span>
@@ -491,6 +501,14 @@ export default function HomePage({ projects = [] }) {
                     <MailIcon />
                     {EMAIL}
                   </a>
+                  <a
+                    className={styles.btnSecondary}
+                    href={CV_HREF}
+                    download="Kareem-Rezk-CV.pdf"
+                    data-umami-event="cv-download"
+                  >
+                    {dict.home.downloadCv}
+                  </a>
                 </div>
               </div>
 
@@ -510,6 +528,7 @@ export default function HomePage({ projects = [] }) {
                       className={styles.socialLink}
                       title={social.title}
                       aria-label={social.title}
+                      data-umami-event={social.umamiEvent}
                     >
                       {social.icon}
                     </a>

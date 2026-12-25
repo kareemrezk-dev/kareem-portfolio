@@ -1068,7 +1068,8 @@
     align-items: stretch;
     width: 100%;
   }
-  .contactActions .btnPrimary {
+  .contactActions .btnPrimary,
+  .contactActions .btnSecondary {
     justify-content: center;
   }
 }

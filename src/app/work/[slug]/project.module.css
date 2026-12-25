@@ -115,11 +115,32 @@
 .coverWrap {
   --frame-radius: 16px;
   --frame-pad: 10px;
+  --frame-tint: 0.28;
   width: 90vw;
   max-width: 1000px;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   margin: 0 auto;
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+}
+
+.coverWrap.coverWrap::before,
+.galleryImageWrap.galleryImageWrap::before {
+  filter: blur(8px) saturate(1.02);
+}
+
+.coverWrap.coverWrap::after,
+.galleryImageWrap.galleryImageWrap::after {
+  opacity: 0.28;
+}
+
+:global(body.light) .coverWrap.coverWrap,
+:global(body.light) .galleryImageWrap.galleryImageWrap {
+  --frame-tint: 0.16;
+}
+
+:global(body.light) .coverWrap.coverWrap::after,
+:global(body.light) .galleryImageWrap.galleryImageWrap::after {
+  opacity: 0.16;
 }
 
 .coverImg {
@@ -213,7 +234,7 @@
   .coverWrap {
     --frame-radius: 12px;
     --frame-pad: 7px;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
   }
   .resultsStrip {
     margin-top: 32px;
@@ -242,7 +263,7 @@
   .galleryImageWrap,
   .galleryImageWrap:nth-child(3n + 1) {
     grid-column: 1 / -1;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -384,9 +405,10 @@
 .galleryImageWrap {
   --frame-radius: 16px;
   --frame-pad: 8px;
+  --frame-tint: 0.28;
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 10;
   cursor: zoom-in;
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -395,7 +417,7 @@
 }
 .galleryImageWrap:nth-child(3n + 1) {
   grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
 }
 .galleryImg {
   width: 100%;

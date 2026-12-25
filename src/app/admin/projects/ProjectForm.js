@@ -36,6 +36,16 @@ export default function ProjectForm({ initial = {}, onSave }) {
 
   const set = (key, val) => setForm(f => ({ ...f, [key]: val }))
 
+  const moveGalleryImage = (index, direction) => {
+    const nextIndex = index + direction
+    if (nextIndex < 0 || nextIndex >= form.gallery_images.length) return
+    const next = [...form.gallery_images]
+    const current = next[index]
+    next[index] = next[nextIndex]
+    next[nextIndex] = current
+    set('gallery_images', next)
+  }
+
   const autoSlug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
   const handleTitleChange = (e) => {
@@ -222,6 +232,28 @@ export default function ProjectForm({ initial = {}, onSave }) {
               <div key={i} className={styles.imagePreview} style={{ aspectRatio: '1', height: '120px' }}>
                 <img src={url} alt={`Gallery ${i}`}/>
                 <button type="button" onClick={() => set('gallery_images', form.gallery_images.filter((_, idx) => idx !== i))} style={{position:'absolute',top:4,right:4,background:'rgba(0,0,0,0.6)',border:'none',color:'var(--text)',borderRadius:4,padding:'2px 6px',cursor:'pointer',fontSize:10}}>{t.removeBtn}</button>
+                <div className={styles.galleryReorder}>
+                  <button
+                    type="button"
+                    className={styles.galleryReorderBtn}
+                    onClick={() => moveGalleryImage(i, -1)}
+                    disabled={i === 0}
+                    title={t.moveEarlier}
+                    aria-label={t.moveEarlier}
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.galleryReorderBtn}
+                    onClick={() => moveGalleryImage(i, 1)}
+                    disabled={i === form.gallery_images.length - 1}
+                    title={t.moveLater}
+                    aria-label={t.moveLater}
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                </div>
               </div>
             ))}
             <label className={styles.imageUpload} style={{ height: '120px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '12px' }}>

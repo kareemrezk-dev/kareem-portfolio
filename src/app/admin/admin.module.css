@@ -372,5 +372,35 @@
   position: relative;
 }
 .imagePreview img { width: 100%; height: 100%; object-fit: cover; }
+.galleryReorder {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 4px;
+}
+.galleryReorderBtn {
+  background: rgba(0,0,0,0.6);
+  border: none;
+  color: var(--text);
+  border-radius: 4px;
+  padding: 3px 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.galleryReorderBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+[dir="rtl"] .galleryReorder {
+  left: auto;
+  right: 4px;
+}
+[dir="rtl"] .galleryReorderBtn svg {
+  transform: scaleX(-1);
+}
 .loader { display: inline-block; width: 16px; height: 16px; border: 1.5px solid var(--admin-border); border-top-color: var(--admin-accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

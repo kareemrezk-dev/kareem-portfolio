@@ -218,7 +218,7 @@ export default function HomePage({ projects = [] }) {
 
   return (
     <div className={styles.scrollRoot} ref={scrollRef} onScroll={handleScroll}>
-      <header className={styles.nav} dir="ltr">
+      <header className={styles.nav}>
         <a
           href="#hero"
           className={styles.brand}
